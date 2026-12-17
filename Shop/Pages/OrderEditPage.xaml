@@ -1,0 +1,43 @@
+﻿<Page x:Class="Shop.Pages.OrderEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      FontFamily="Arial"
+      FontSize="14"
+      Background="{StaticResource MainBg}"
+      Title="Заказ">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20" MaxWidth="700" HorizontalAlignment="Center" Width="700">
+
+            <TextBlock x:Name="HeaderText" FontSize="22" FontWeight="Bold" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Артикул товара *" Margin="0,10,0,3"/>
+
+            <TextBox x:Name="ArticulBox" Height="32"  Padding="5" ToolTip="Введите артикул товара. Несколько артикулов можно разделить запятой"/>
+
+            <TextBlock Text="Статус заказа *" Margin="0,10,0,3"/>
+
+            <ComboBox x:Name="StatusBox"  DisplayMemberPath="Name"  Height="32"/>
+
+            <TextBlock Text="Адрес пункта выдачи *" Margin="0,10,0,3"/>
+
+            <ComboBox x:Name="PvzBox"  DisplayMemberPath="Name" Height="32"/>
+
+            <TextBlock Text="Дата заказа *"  Margin="0,10,0,3"/>
+
+            <DatePicker x:Name="OrderDatePicker"  Height="32"/>
+
+            <TextBlock Text="Дата выдачи *"  Margin="0,10,0,3"/>
+
+            <DatePicker x:Name="DeliveryDatePicker"  Height="32"/>
+            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Right"  Margin="0,25,0,0">
+
+                <Button Content="Сохранить" Style="{StaticResource AccentButton}" Click="BtnSave_Click" MinWidth="130" Margin="0,0,10,0"/>
+
+                <Button Content="Отмена"   Click="BtnCancel_Click"  MinWidth="130"/>
+
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
