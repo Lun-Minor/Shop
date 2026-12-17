@@ -80,5 +80,6 @@ namespace Shop.Helpers
         public Visibility OldPriceVisibility { get { return Sale > 0 ? Visibility.Visible : Visibility.Collapsed; } }
         public Visibility AdminVisibility { get { return CurrentUser.IsAdmin ? Visibility.Visible : Visibility.Collapsed; } }
 
+
     }
 }
