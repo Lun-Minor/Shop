@@ -132,12 +132,12 @@ namespace Shop.Pages
                     }
                     else
                     {
-                      
+
                         order = new Order
                         {
                             ID = Core.NextOrderId(db)
-                         
-                           
+
+
                         };
 
                         db.Order.Add(order);
@@ -152,7 +152,7 @@ namespace Shop.Pages
                     order.IDSTatus = ((Status)StatusBox.SelectedItem).ID;
 
 
-                   
+
                     var oldLines = db.OrderProduct.Where(t => t.IDOrder == order.ID).ToList();
                     var productIds = products.Select(p => p.ID).ToList();
 

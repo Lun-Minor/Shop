@@ -42,13 +42,11 @@ namespace Shop.Pages
             {
                 using (var db = Core.NewContext())
                 {
-                    var user = db.User.ToList().FirstOrDefault(u =>
-                        string.Equals((u.login ?? "").Trim(), login, StringComparison.OrdinalIgnoreCase));
+                    var user = db.User.ToList().FirstOrDefault(u => string.Equals((u.login ?? "").Trim(), login, StringComparison.OrdinalIgnoreCase));
 
                     if (user == null || !string.Equals((user.Password ?? "").Trim(), password, StringComparison.Ordinal))
                     {
-                        MessageBox.Show("Неверный логин или пароль.", "Авторизация",
-                            MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("Неверный логин или пароль.", "Авторизация",   MessageBoxButton.OK, MessageBoxImage.Error);
 
                         PasswordBox.Clear();
                         return;

@@ -92,7 +92,7 @@ namespace Shop.Pages
                     var order = db.Order.Find(card.Id);
                     if (order != null)
                     {
-                      
+
                         var orderLines = db.OrderProduct.Where(t => t.IDOrder == card.Id).ToList();
 
                         foreach (var line in orderLines)

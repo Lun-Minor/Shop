@@ -6,9 +6,7 @@ using System.Threading.Tasks;
 
 namespace Shop.Helpers
 {
-    /// <summary>
-    /// Один размер в выпадающем списке с галочкой (работает так же, как SupplierFilter)
-    /// </summary>
+   
     public class SizeOption
     {
         public int Id { get; set; }

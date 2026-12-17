@@ -138,13 +138,7 @@ namespace Shop.Pages
         private void RebuildAvailable()
         {
             var selectedIds = _stockRows.Select(r => r.SizeId).ToList();
-
-
-            _availOptions = _gridOptions
-                .Where(o => o.IsSelected)
-                .Select(o => new SizeOption { Id = o.Id, Value = o.Value, IsSelected = selectedIds.Contains(o.Id) })
-                .ToList();
-
+            _availOptions = _gridOptions.Where(o => o.IsSelected).Select(o => new SizeOption { Id = o.Id, Value = o.Value, IsSelected = selectedIds.Contains(o.Id) }).ToList();
             AvailBox.ItemsSource = _availOptions;
         }
 

@@ -47,7 +47,7 @@
                 <TextBlock Text="Действующая скидка, % *" Margin="0,6,0,3"/>
                 <TextBox x:Name="SaleBox"/>
 
-                <!-- Размерная сетка: выпадающий список с галочками (как фильтр поставщиков) -->
+             
                 <TextBlock Text="Размерная сетка *" Margin="0,6,0,3"/>
                 <ComboBox x:Name="GridBox" Height="30" IsEditable="True" IsReadOnly="True" Text="не выбрано"
                           MaxDropDownHeight="280" DropDownClosed="SizeBox_DropDownClosed">
@@ -60,7 +60,7 @@
                 </ComboBox>
                 <TextBlock Text="Все размеры, в которых выпускается модель" Foreground="Gray" FontSize="12" Margin="0,2,0,0"/>
 
-                <!-- Доступные размеры: только из выбранной сетки -->
+    
                 <TextBlock Text="Доступные размеры *" Margin="0,10,0,3"/>
                 <ComboBox x:Name="AvailBox" Height="30" IsEditable="True" IsReadOnly="True" Text="не выбрано"
                           MaxDropDownHeight="280" DropDownClosed="SizeBox_DropDownClosed">
@@ -73,7 +73,7 @@
                 </ComboBox>
                 <TextBlock Text="Размеры из сетки, которые есть на складе" Foreground="Gray" FontSize="12" Margin="0,2,0,0"/>
 
-                <!-- Количество по каждому доступному размеру -->
+              
                 <TextBlock Text="Количество по размерам *" Margin="0,10,0,3"/>
                 <Border BorderBrush="{StaticResource AccentBg}" BorderThickness="1" Padding="8" MinHeight="40">
                     <StackPanel>
