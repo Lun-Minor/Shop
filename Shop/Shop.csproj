@@ -250,6 +250,11 @@
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\WSUniversalLib\WSUniversalLib\WSUniversalLib.csproj">
+      <Project>{B7E4C1A2-6F3D-4A91-9C28-1D5E8A0F4B62}</Project>
+      <Name>WSUniversalLib</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

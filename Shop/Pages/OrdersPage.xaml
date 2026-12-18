@@ -47,6 +47,7 @@
                                         <TextBlock Text="{Binding Status, StringFormat='Статус'}" Margin="0,2,0,0"/>
                                         <TextBlock Text="{Binding Address, StringFormat='Адресс'}" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                         <TextBlock Text="{Binding DateOrder, StringFormat='Дата заказа'}" Margin="0,2,0,0"/>
+                                        <TextBlock Text="{Binding Purchase}" TextWrapping="Wrap" Margin="0,6,0,0"/>
                                     </StackPanel>
 
                                     <StackPanel Grid.Column="1">

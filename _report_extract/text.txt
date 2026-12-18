@@ -1,0 +1,2018 @@
+﻿   0 [] Федеральное государственное образовательное бюджетное
+   1 []  учреждение высшего образования
+   2 []  «Финансовый университет при Правительстве Российской Федерации»
+   3 [] (Финансовый университет)
+   4 [] 
+   5 [] Колледж информатики и программирования
+   6 [] 
+   7 [] 
+   8 [] 
+   9 [] ОТЧЁТ
+  10 [] По учебной практике
+  11 [] 
+  12 [] Специальность 09.02.07 «Информационные системы и программирование»
+  13 []                                    (код)                         (наименование)
+  14 [] 
+  15 [] Профессиональный модуль ПМ. 01 Разработка модулей программного обеспечения для компьютерных систем
+  16 []                                     (код)                             (наименование)
+  17 [] 
+  18 [] Междисциплинарный курс МДК.01.04 Системное программирование 
+  19 []                                     (код)                             (наименование)
+  20 [] 
+  21 [] Выполнил:
+  22 [] 
+  23 [] Студент 4 курса 4ИСИП-523 учебной группы
+  24 []  (номер)            (номер)
+  25 [] __________                      Е.С. Мозговая
+  26 []     (подпись)                        (инициалы, фамилия)
+  27 [] 
+  28 [] Проверил:
+  29 [] 
+  30 [] Руководитель практики от Колледжа информатики и программирования
+  31 [] Преподаватель ВКК    Е.Л. Альшакова, к.т.н.,           
+  32 []                   доцент             
+  33 [] (квалификационная                   (инициалы, фамилия) 
+  34 []                   категория)                  звание, должность)
+  35 []                 
+  36 [] 
+  37 [] 
+  38 [] 
+  39 [] 
+  40 [] Москва – 2026
+  41 [] 
+  42 [] Перечень работ, выполненных в ходе учебной практики
+  43 [] № п/п
+  44 [] Виды работ
+  45 [] Оценка
+  46 [] 1
+  47 [] Сервисы (C++)
+  48 [] 
+  49 [] 2
+  50 [] Модуль 1. Разработка базы данных средствами СУБД
+  51 [] 
+  52 [] 3
+  53 [] Модуль 2. Разработка алгоритма и создание приложения
+  54 [] 
+  55 [] 4
+  56 [] Модуль 3. Разработка последовательного пользовательского интерфейса. Создание формы добавления / редактирования товаров
+  57 [] 
+  58 [] 5
+  59 [] Модуль 4. Добавление в функционал администратора и менеджера возможности работы с заказами
+  60 [] 
+  61 [] 6
+  62 [] Разработка библиотек классов (C#)
+  63 [] 
+  64 [] 
+  65 [] 
+  66 [af] СОДЕРЖАНИЕ
+  67 [15] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 14
+  68 [15] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 210
+  69 [15] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 314
+  70 [15] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 428
+  71 [15] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 550
+  72 [] 
+  73 [1] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 1
+  74 [] Разработка сервиса в Windows на C++
+  75 [] Разработать консольное приложение-службу с именем DemoService на базе Windows API. Реализованы функции main(), ServiceMain() и обработчик команд ServiceCtrlHandler() с корректной сменой статусов (RUNNING, STOPPED) через SetServiceStatus(). Организован фоновый цикл, который каждые 3 секунды увеличивает счетчик nCount и дописывает его значение в файл C:\Users\Lun\source\repos\ServiceFile.log. Также фиксирует в логе запуск, остановку службы и ошибки старта диспетчера. Код представлен в листинге 1.
+  76 [] Листинг 1 – Код сервиса DemoService
+  77 [] #include <windows.h>
+  78 [] #include <tchar.h>
+  79 [] #include <fstream>
+  80 []  
+  81 [] TCHAR service_name[] = _T("DemoService");
+  82 []  
+  83 [] const char* LOG_PATH = "C:\\Users\\Lun\\source\\repos\\ServiceFile.log";
+  84 []  
+  85 [] SERVICE_STATUS service_status;
+  86 [] SERVICE_STATUS_HANDLE hServiceStatus;
+  87 []  
+  88 [] VOID WINAPI ServiceMain(DWORD dwArgc, LPTSTR* lpszArgv);
+  89 [] VOID WINAPI ServiceCtrlHandler(DWORD dwControl);
+  90 []  
+  91 [] std::ofstream out;
+  92 []  
+  93 [] int nCount = 0;
+  94 [] volatile LONG isRunning = 0;
+  95 []  
+  96 [] // Функция записи в лог
+  97 [] void WriteLog(const char* message)
+  98 [] {
+  99 []     out.open(LOG_PATH, std::ios::app);
+ 100 []  
+ 101 []     if (out.is_open())
+ 102 []     {
+ 103 []         out << message << std::endl;
+ 104 []         out.close();
+ 105 []     }
+ 106 [] }
+ 107 []  
+ 108 [] // Главная функция
+ 109 [] int main()
+ 110 [] {
+ 111 []     SERVICE_TABLE_ENTRY service_table[] =
+ 112 []     {
+ 113 []         { service_name, ServiceMain },
+ 114 []         { NULL, NULL }
+ 115 []     };
+ 116 []  
+ 117 []     if (!StartServiceCtrlDispatcher(service_table))
+ 118 []     {
+ 119 []         out.open(LOG_PATH, std::ios::app);
+ 120 []  
+ 121 []         if (out.is_open())
+ 122 []         {
+ 123 []             out << "StartServiceCtrlDispatcher failed. " << "Error code: " << GetLastError() << std::endl;
+ 124 []             out.close();
+ 125 []         }
+ 126 []  
+ 127 []         return 1;
+ 128 []     }
+ 129 []  
+ 130 []     return 0;
+ 131 [] }
+ 132 []  
+ 133 [] // Главная функция службы
+ 134 [] VOID WINAPI ServiceMain(DWORD dwArgc, LPTSTR* lpszArgv)
+ 135 [] {
+ 136 []     // Регистрируем обработчик команд
+ 137 []     hServiceStatus = RegisterServiceCtrlHandler(service_name, ServiceCtrlHandler);
+ 138 []  
+ 139 []     if (!hServiceStatus)
+ 140 []     {
+ 141 []         return;
+ 142 []     }
+ 143 []  
+ 144 []     // Инициализация состояния службы
+ 145 []     service_status.dwServiceType = SERVICE_WIN32_OWN_PROCESS;
+ 146 []     service_status.dwCurrentState = SERVICE_START_PENDING;
+ 147 []     service_status.dwControlsAccepted = 0;
+ 148 []     service_status.dwWin32ExitCode = NO_ERROR;
+ 149 []     service_status.dwServiceSpecificExitCode = 0;
+ 150 []     service_status.dwCheckPoint = 0;
+ 151 []     service_status.dwWaitHint = 0;
+ 152 []  
+ 153 []     SetServiceStatus(hServiceStatus, &service_status);
+ 154 []  
+ 155 []     // Переводим службу в состояние RUNNING
+ 156 []     service_status.dwCurrentState = SERVICE_RUNNING;
+ 157 []     service_status.dwControlsAccepted = SERVICE_ACCEPT_STOP | SERVICE_ACCEPT_SHUTDOWN;
+ 158 []  
+ 159 []     SetServiceStatus(hServiceStatus, &service_status);
+ 160 []  
+ 161 []     InterlockedExchange(&isRunning, 1);
+ 162 []  
+ 163 []     WriteLog("Service started.");
+ 164 []  
+ 165 []     // Основной рабочий цикл
+ 166 []     while (InterlockedCompareExchange(&isRunning, 0, 0))
+ 167 []     {
+ 168 []         nCount++;
+ 169 []  
+ 170 []         out.open(LOG_PATH, std::ios::app);
+ 171 []  
+ 172 []         if (out.is_open())
+ 173 []         {
+ 174 []             out << "Count: " << nCount << std::endl;
+ 175 []             out.close();
+ 176 []         }
+ 177 []  
+ 178 []         Sleep(3000);
+ 179 []     }
+ 180 []  
+ 181 []     // Переводим службу в состояние STOPPED
+ 182 []     service_status.dwCurrentState = SERVICE_STOPPED;
+ 183 []     service_status.dwControlsAccepted = 0;
+ 184 []  
+ 185 []     SetServiceStatus(hServiceStatus, &service_status);
+ 186 [] }
+ 187 []  
+ 188 [] // Обработчик управляющих команд
+ 189 [] VOID WINAPI ServiceCtrlHandler(DWORD dwControl)
+ 190 [] {
+ 191 []     switch (dwControl)
+ 192 []     {
+ 193 []     case SERVICE_CONTROL_STOP:
+ 194 []     case SERVICE_CONTROL_SHUTDOWN:
+ 195 []  
+ 196 []         // Сообщаем системе, что служба останавливается
+ 197 []         service_status.dwCurrentState = SERVICE_STOP_PENDING;
+ 198 []         service_status.dwControlsAccepted = 0;
+ 199 []  
+ 200 []         SetServiceStatus(hServiceStatus, &service_status);
+ 201 []  
+ 202 []         // Останавливаем рабочий цикл
+ 203 []         InterlockedExchange(&isRunning, 0);
+ 204 []  
+ 205 []         WriteLog("Service stopped.");
+ 206 []  
+ 207 []         break;
+ 208 []  
+ 209 []     default:
+ 210 []         break;
+ 211 []     }
+ 212 [] }
+ 213 [] После меняем запуск приложения на Release и собираем проект. Копируем путь из вывода и ищем файл services.exe (рисунки 1–2).
+ 214 [] 
+ 215 [] Рисунок 1 – Сборка проекта
+ 216 [] 
+ 217 [] Рисунок 2 – Путь к файлу
+ 218 [] Запускаем командную строку от имени администратора и прописываем команду «sc create DemoService binPath= "C:\Users\Lun\source\repos\services\x64\Release\services.exe" DisplayName= "Demo_Service" start= demand». Обратный ответ «Успех» (рисунок 3).
+ 219 [] 
+ 220 [] Рисунок 3 – Создание сервиса
+ 221 [] Запускаем сервис командой «sc start DemoService» (рисунок 4).
+ 222 [] 
+ 223 [] Рисунок 4 – Запуск сервиса
+ 224 [] Проверяем состояние сервиса запуском команды «sc query DemoService» (рисунок 5).
+ 225 [] 
+ 226 [] Рисунок 5 – Состояние сервиса
+ 227 [] Останавливаем сервис командой «sc stop DemoService» (рисунок 6).
+ 228 [] 
+ 229 [] Рисунок 6 – Остановка сервиса
+ 230 [] Проверяем состояние сервиса «sc query DemoService» (рисунок 7).
+ 231 [] 
+ 232 [] Рисунок 7 – Проверка состояния
+ 233 [] Сервис остановился. Теперь ищем в проводнике файл ServiceFile.log и открываем в режиме блокнота (рисунок 8).
+ 234 [] 
+ 235 [] Рисунок 8 – Открываем файл
+ 236 [] На рисунке 9 мы видим, что счетчик сработал, записал значения и состояния сервисов.
+ 237 [] 
+ 238 [] Рисунок 9 – Проверяем содержание файла
+ 239 [] 
+ 240 [1] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 2
+ 241 [] Ссылка на репозиторий GitHub: https://github.com/Lun-Minor/Shop.git
+ 242 [] Цель работы: разработать базу данных магазина обуви средствами СУБД, привести её к третьей нормальной форме, обеспечить ссылочную целостность, получить ER-диаграмму и загрузить исходные данные.
+ 243 [] База приведена к третьей нормальной форме. Справочные значения не повторяются в основных таблицах, а вынесены в отдельные сущности: роль пользователя, категория, производитель, поставщик, размер, статус заказа и пункт выдачи. 
+ 244 [] ER-диаграмма построена по готовой базе и содержит таблицы, атрибуты, первичные ключи и связи. Диаграмма представлена на рисунке 10.
+ 245 [] 
+ 246 [] Рисунок 10 – ER-диаграмма базы данных ShopShoes
+ 247 [] Структура таблиц и внешние ключи приведены в листинге 2. 
+ 248 [] Листинг 2 – Структура базы данных ShopShoes
+ 249 [] CREATE DATABASE [ShopShoes];
+ 250 [] GO
+ 251 [] USE [ShopShoes];
+ 252 [] GO
+ 253 []  
+ 254 [] CREATE TABLE [dbo].[Role](
+ 255 []     [ID] [int] NOT NULL PRIMARY KEY,
+ 256 []     [Role] [nvarchar](255) NOT NULL
+ 257 [] );
+ 258 []  
+ 259 [] CREATE TABLE [dbo].[User](
+ 260 []     [ID] [int] NOT NULL PRIMARY KEY,
+ 261 []     [IDRole] [int] NOT NULL,
+ 262 []     [Surname] [nvarchar](50) NOT NULL,
+ 263 []     [Name] [nvarchar](255) NOT NULL,
+ 264 []     [LastName] [nvarchar](50) NOT NULL,
+ 265 []     [login] [nvarchar](255) NOT NULL,
+ 266 []     [Password] [varchar](60) NOT NULL
+ 267 [] );
+ 268 []  
+ 269 [] CREATE TABLE [dbo].[Category](
+ 270 []     [ID] [int] NOT NULL PRIMARY KEY,
+ 271 []     [Name] [nvarchar](255) NOT NULL
+ 272 [] );
+ 273 []  
+ 274 [] CREATE TABLE [dbo].[Manufacture](
+ 275 []     [ID] [int] NOT NULL PRIMARY KEY,
+ 276 []     [Name] [nvarchar](255) NOT NULL
+ 277 [] );
+ 278 []  
+ 279 [] CREATE TABLE [dbo].[Supplier](
+ 280 []     [ID] [int] NOT NULL PRIMARY KEY,
+ 281 []     [Name] [nvarchar](255) NOT NULL
+ 282 [] );
+ 283 []  
+ 284 [] CREATE TABLE [dbo].[Tovar](
+ 285 []     [ID] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY,
+ 286 []     [Articul] [nvarchar](255) NOT NULL,
+ 287 []     [Name] [nvarchar](255) NOT NULL,
+ 288 []     [EdinizaIzmerenia] [nvarchar](255) NOT NULL,
+ 289 []     [Price] [decimal](10, 2) NOT NULL,
+ 290 []     [IDSupplier] [int] NOT NULL,
+ 291 []     [IDManufacture] [int] NOT NULL,
+ 292 []     [IDCateogry] [int] NOT NULL,
+ 293 []     [Sale] [decimal](10, 2) NOT NULL,
+ 294 []     [Description] [nvarchar](255) NOT NULL,
+ 295 []     [Photo] [nvarchar](255) NULL
+ 296 [] );
+ 297 []  
+ 298 [] CREATE TABLE [dbo].[Sizes](
+ 299 []     [ID] [int] NOT NULL PRIMARY KEY,
+ 300 []     [Sizes] [float] NOT NULL
+ 301 [] );
+ 302 []  
+ 303 [] CREATE TABLE [dbo].[SizesProduct](
+ 304 []     [IDTovar] [int] NOT NULL,
+ 305 []     [IDSize] [int] NOT NULL,
+ 306 []     CONSTRAINT [PK_SizesProduct] PRIMARY KEY ([IDTovar], [IDSize])
+ 307 [] );
+ 308 []  
+ 309 [] CREATE TABLE [dbo].[ProductStock](
+ 310 []     [ID] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY,
+ 311 []     [IDTovar] [int] NOT NULL,
+ 312 []     [IDSizes] [int] NOT NULL,
+ 313 []     [Stock] [int] NOT NULL
+ 314 [] );
+ 315 []  
+ 316 [] CREATE TABLE [dbo].[Status](
+ 317 []     [ID] [int] NOT NULL PRIMARY KEY,
+ 318 []     [Name] [nvarchar](255) NOT NULL
+ 319 [] );
+ 320 []  
+ 321 [] CREATE TABLE [dbo].[PVZ](
+ 322 []     [ID] [int] NOT NULL PRIMARY KEY,
+ 323 []     [Name] [nvarchar](255) NOT NULL,
+ 324 []     [PostIndex] [nvarchar](50) NOT NULL
+ 325 [] );
+ 326 []  
+ 327 [] CREATE TABLE [dbo].[Order](
+ 328 []     [ID] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY,
+ 329 []     [DateOrder] [datetime] NOT NULL,
+ 330 []     [DateDelivered] [datetime] NOT NULL,
+ 331 []     [IDPVZ] [int] NOT NULL,
+ 332 []     [IDUser] [int] NULL,
+ 333 []     [Kod] [int] NULL,
+ 334 []     [IDSTatus] [int] NOT NULL
+ 335 [] );
+ 336 []  
+ 337 [] CREATE TABLE [dbo].[OrderProduct](
+ 338 []     [IDOrder] [int] NOT NULL,
+ 339 []     [IDTovar] [int] NOT NULL,
+ 340 []     [count] [int] NULL,
+ 341 []     CONSTRAINT [PK_OrderProduct] PRIMARY KEY ([IDOrder], [IDTovar])
+ 342 [] );
+ 343 [] ALTER TABLE [dbo].[User]
+ 344 []     ADD CONSTRAINT [FK_User_Role] FOREIGN KEY ([IDRole]) REFERENCES [dbo].[Role]([ID]);
+ 345 []  
+ 346 [] ALTER TABLE [dbo].[Tovar]
+ 347 []     ADD CONSTRAINT [FK_Tovar_Category] FOREIGN KEY ([IDCateogry]) REFERENCES [dbo].[Category]([ID]);
+ 348 [] ALTER TABLE [dbo].[Tovar]
+ 349 []     ADD CONSTRAINT [FK_Tovar_Manufacture] FOREIGN KEY ([IDManufacture]) REFERENCES [dbo].[Manufacture]([ID]);
+ 350 [] ALTER TABLE [dbo].[Tovar]
+ 351 []     ADD CONSTRAINT [FK_Tovar_Supplier] FOREIGN KEY ([IDSupplier]) REFERENCES [dbo].[Supplier]([ID]);
+ 352 []  
+ 353 [] ALTER TABLE [dbo].[SizesProduct]
+ 354 []     ADD CONSTRAINT [FK_SizesProduct_Tovar] FOREIGN KEY ([IDTovar]) REFERENCES [dbo].[Tovar]([ID]);
+ 355 [] ALTER TABLE [dbo].[SizesProduct]
+ 356 []     ADD CONSTRAINT [FK_SizesProduct_Sizes] FOREIGN KEY ([IDSize]) REFERENCES [dbo].[Sizes]([ID]);
+ 357 []  
+ 358 [] ALTER TABLE [dbo].[ProductStock]
+ 359 []     ADD CONSTRAINT [FK_ProductStock_Tovar] FOREIGN KEY ([IDTovar]) REFERENCES [dbo].[Tovar]([ID]);
+ 360 [] ALTER TABLE [dbo].[ProductStock]
+ 361 []     ADD CONSTRAINT [FK_ProductStock_Sizes] FOREIGN KEY ([IDSizes]) REFERENCES [dbo].[Sizes]([ID]);
+ 362 []  
+ 363 [] ALTER TABLE [dbo].[Order]
+ 364 []     ADD CONSTRAINT [FK_Order_PVZ] FOREIGN KEY ([IDPVZ]) REFERENCES [dbo].[PVZ]([ID]);
+ 365 [] ALTER TABLE [dbo].[Order]
+ 366 []     ADD CONSTRAINT [FK_Order_Status] FOREIGN KEY ([IDSTatus]) REFERENCES [dbo].[Status]([ID]);
+ 367 [] ALTER TABLE [dbo].[Order]
+ 368 []     ADD CONSTRAINT [FK_Order_User] FOREIGN KEY ([IDUser]) REFERENCES [dbo].[User]([ID]);
+ 369 []  
+ 370 [] ALTER TABLE [dbo].[OrderProduct]
+ 371 []     ADD CONSTRAINT [FK_OrderProduct_Order] FOREIGN KEY ([IDOrder]) REFERENCES [dbo].[Order]([ID]);
+ 372 [] ALTER TABLE [dbo].[OrderProduct]
+ 373 []     ADD CONSTRAINT [FK_OrderProduct_Tovar] FOREIGN KEY ([IDTovar]) REFERENCES [dbo].[Tovar]([ID]);
+ 374 [] 
+ 375 [] Исходные данные заказчика подготовлены к импорту и загружены в таблицы. 
+ 376 [] Для дальнейшего подключения приложения сохранён скрипт базы. Подключение выполняется через Entity Framework к каталогу ShopShoes с проверкой подлинности Windows. Фрагмент строки подключения из файла App.config приведён в листинге 3.
+ 377 [] Листинг 3 – Строка подключения к базе ShopShoes
+ 378 [] <connectionStrings>
+ 379 []   <add name="ShopShoesEntities"
+ 380 []        connectionString="metadata=res://*/Model1.csdl|res://*/Model1.ssdl|res://*/Model1.msl;
+ 381 []        provider=System.Data.SqlClient;
+ 382 []        provider connection string=&quot;data source=DESKTOP-Q4V7SQJ;
+ 383 []        initial catalog=ShopShoes;integrated security=True;
+ 384 []        trustservercertificate=True;MultipleActiveResultSets=True;
+ 385 []        App=EntityFramework&quot;"
+ 386 []        providerName="System.Data.EntityClient" />
+ 387 [] </connectionStrings>
+ 388 [] 
+ 389 [1] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 3
+ 390 [] Цель работы: оформить алгоритм приложения в виде блок-схемы по ГОСТ 19.701-90 и создать приложение магазина обуви с авторизацией и списком товаров из базы данных.
+ 391 [] Блок-схема работы приложения приведена на рисунке 14.
+ 392 [] 
+ 393 [] Рисунок 14 – Блок-схема приложения ShopShoes, лист 1
+ 394 [] 
+ 395 [] Рисунок 14 – Блок-схема приложения ShopShoes, лист 2
+ 396 [] 
+ 397 [] Рисунок 14 – Блок-схема приложения ShopShoes, лист 3
+ 398 [] Окно программы называется «ООО «Магазин обуви»», для окна задана иконка из ресурсов. В верхней части окна размещены название, кнопки перехода и в правом углу фамилия, имя и отчество текущего пользователя. 
+ 399 [] При запуске в кадр главного окна сразу загружается страница входа. Это первое, что видит пользователь. На странице есть поля логина и пароля, кнопка «Войти» и кнопка «Войти как гость». Неверный логин и пароль сопровождается сообщением об ошибке, поле пароля очищается. После успешного входа в память записываются идентификатор, роль и полное имя. Гость записывается отдельно, без обращения к таблице пользователей.
+ 400 [] Интерфейс зависит от роли. Гость и авторизованный клиент видят только список товаров, без поиска, сортировки и фильтра. Менеджер и администратор видят панель отбора и кнопку «Заказы». Кнопка «Добавить товар» и удаление доступны только администратору. Кнопка «Выйти» очищает текущего пользователя, открывает окно входа. Заголовок окна берётся из заголовка открытой страницы.
+ 401 [] Список товаров строится по таблице Tovar с присоединением категории, производителя, поставщика и остатков. На карточке показываются фотография, наименование, описание, производитель, поставщик, цена, единица измерения, количество на складе и действующая скидка. Если файла фотографии нет, подставляется ресурс picture.png. Количество на складе считается как сумма остатков по размерам. Подсветка выполняется в классе ProductCard: нулевой остаток получает голубой фон #ADD8E6, а повышенная скидка – фон #2E8B57. При скидке больше нуля прежняя цена выводится красным и зачёркнутым, итоговая цена считается как цена с учётом скидки и выводится чёрным. Код входа приведён в листинге 4, учёт текущей роли – в листинге 5, оформление карточки товара – в листинге 6, переключение страниц – в листинге 7.
+ 402 [] Листинг 4 – Код страницы авторизации
+ 403 [] using Shop.Helpers;
+ 404 [] using System;
+ 405 [] using System.Collections.Generic;
+ 406 [] using System.Linq;
+ 407 [] using System.Text;
+ 408 [] using System.Threading.Tasks;
+ 409 [] using System.Windows;
+ 410 [] using System.Windows.Controls;
+ 411 [] using System.Windows.Data;
+ 412 [] using System.Windows.Documents;
+ 413 [] using System.Windows.Input;
+ 414 [] using System.Windows.Media;
+ 415 [] using System.Windows.Media.Imaging;
+ 416 [] using System.Windows.Navigation;
+ 417 [] using System.Windows.Shapes;
+ 418 []  
+ 419 [] namespace Shop.Pages
+ 420 [] {
+ 421 []     /// <summary>
+ 422 []     /// Логика взаимодействия для LoginPage.xaml
+ 423 []     /// </summary>
+ 424 []     public partial class LoginPage : Page
+ 425 []     {
+ 426 []         public LoginPage()
+ 427 []         {
+ 428 []             InitializeComponent();
+ 429 []             Loaded += (s, e) => LoginBox.Focus();
+ 430 []         }
+ 431 []  
+ 432 []         private void BtnLogin_Click(object sender, RoutedEventArgs e)
+ 433 []         {
+ 434 []             string login = LoginBox.Text.Trim();
+ 435 []             string password = PasswordBox.Password;
+ 436 []  
+ 437 []             if (login.Length == 0 || password.Length == 0)
+ 438 []             {
+ 439 []                 MessageBox.Show("Введите логин и пароль.", "Авторизация", MessageBoxButton.OK, MessageBoxImage.Warning);
+ 440 []                 return;
+ 441 []             }
+ 442 []  
+ 443 []             try
+ 444 []             {
+ 445 []                 using (var db = Core.NewContext())
+ 446 []                 {
+ 447 []                     var user = db.User.ToList().FirstOrDefault(u =>
+ 448 []                         string.Equals((u.login ?? "").Trim(), login, StringComparison.OrdinalIgnoreCase));
+ 449 []  
+ 450 []                     if (user == null || !string.Equals((user.Password ?? "").Trim(), password, StringComparison.Ordinal))
+ 451 []                     {
+ 452 []                         MessageBox.Show("Неверный логин или пароль.", "Авторизация",
+ 453 []                             MessageBoxButton.OK, MessageBoxImage.Error);
+ 454 []  
+ 455 []                         PasswordBox.Clear();
+ 456 []                         return;
+ 457 []                     }
+ 458 []  
+ 459 []                     string roleName = db.Role.Where(r => r.ID == user.IDRole).Select(r => r.Role1).FirstOrDefault();
+ 460 []                     CurrentUser.Set(user, roleName);
+ 461 []                 }
+ 462 []  
+ 463 []             }
+ 464 []  
+ 465 []             catch (Exception ex)
+ 466 []             {
+ 467 []                 MessageBox.Show("Не удалось выполнить операцию:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+ 468 []                 
+ 469 []                 return;
+ 470 []             }
+ 471 []  
+ 472 []             NavigationService?.Navigate(new ProductsPage());
+ 473 []         }
+ 474 []  
+ 475 []         private void BtnGuest_Click(object sender, RoutedEventArgs e)
+ 476 []         {
+ 477 []             CurrentUser.SetGuest();
+ 478 []             NavigationService?.Navigate(new ProductsPage());
+ 479 []         }
+ 480 []     }
+ 481 [] }
+ 482 [] Листинг 5 – Код класса CurrentUser
+ 483 [] using System;
+ 484 [] using System.Collections.Generic;
+ 485 [] using System.Linq;
+ 486 [] using System.Text;
+ 487 [] using System.Text.RegularExpressions;
+ 488 [] using System.Threading.Tasks;
+ 489 []  
+ 490 [] namespace Shop.Helpers
+ 491 [] {
+ 492 []     public static class CurrentUser
+ 493 []     {
+ 494 []         public const int AdminRole = 1;
+ 495 []         public const int ManagerRole = 2;
+ 496 []         public const int ClientRole = 3;
+ 497 []  
+ 498 []         public static int IdUser { get; private set; }
+ 499 []         public static int IdRole { get; private set; }
+ 500 []         public static string FullName { get; private set; }
+ 501 []         public static string RoleName { get; private set; }
+ 502 []  
+ 503 []         public static bool IsGuest { get { return IdRole == 0; } }
+ 504 []         public static bool IsAdmin { get { return IdRole == AdminRole; } }
+ 505 []         public static bool IsManager { get { return IdRole == ManagerRole; } }
+ 506 []  
+ 507 []  
+ 508 []         public static bool CanFilterProducts { get { return IsAdmin || IsManager; } }
+ 509 []         public static bool CanViewOrders { get { return IsAdmin || IsManager; } }
+ 510 []  
+ 511 []  
+ 512 []         public static string FullNameOf(User u)
+ 513 []         {
+ 514 []             return Regex.Replace(u.Surname + " " + u.Name + " " + u.LastName, @"\s+", " ").Trim();
+ 515 []         }
+ 516 []  
+ 517 []         public static void Set(User user, string roleName)
+ 518 []         {
+ 519 []             IdUser = user.ID;
+ 520 []             IdRole = user.IDRole;
+ 521 []             FullName = FullNameOf(user);
+ 522 []             RoleName = (roleName ?? "").Trim();
+ 523 []         }
+ 524 []  
+ 525 []         public static void SetGuest()
+ 526 []         {
+ 527 []             IdUser = 0;
+ 528 []             IdRole = 0;
+ 529 []             FullName = "Гость";
+ 530 []             RoleName = "Гость";
+ 531 []         }
+ 532 []  
+ 533 []         public static void Clear()
+ 534 []         {
+ 535 []             IdUser = 0;
+ 536 []             IdRole = 0;
+ 537 []             FullName = null;
+ 538 []             RoleName = null;
+ 539 []         }
+ 540 []     }
+ 541 [] }
+ 542 [] Листинг 6 – Код класса ProductCard
+ 543 [] using System;
+ 544 [] using System.Collections.Generic;
+ 545 [] using System.Linq;
+ 546 [] using System.Text;
+ 547 [] using System.Threading.Tasks;
+ 548 [] using System.Windows;
+ 549 [] using System.Windows.Media;
+ 550 [] using System.Windows.Media.Imaging;
+ 551 []  
+ 552 [] namespace Shop.Helpers
+ 553 [] {
+ 554 []     /// <summary>
+ 555 []     /// обьект продуктов с отображением цветов, разграничением прав
+ 556 []     /// </summary>
+ 557 []     public class ProductCard
+ 558 []     {
+ 559 []  
+ 560 []  
+ 561 []         public ProductCard(Tovar p)
+ 562 []         {
+ 563 []             Id = p.ID;
+ 564 []             Articul = p.Articul;
+ 565 []             Name = p.Name;
+ 566 []             Category = p.Category != null ? p.Category.Name : "";
+ 567 []             Manufacture = p.Manufacture != null ? p.Manufacture.Name : "";
+ 568 []             Supplier = p.Supplier != null ? p.Supplier.Name : "";
+ 569 []             Unit = p.EdinizaIzmerenia;
+ 570 []             Description = p.Description;
+ 571 []             Sale = p.Sale;
+ 572 []             Price = p.Price;
+ 573 []             FinalPrice = Math.Round(p.Price * (100m - p.Sale) / 100m, 2);
+ 574 []             Photo = ImageHelper.Load(p.Photo);
+ 575 []  
+ 576 []       
+ 577 []             var stocks = p.ProductStock.Where(s => s.Sizes != null).OrderBy(s => s.Sizes.Sizes1).ToList();
+ 578 []             Stock = stocks.Sum(s => s.Stock);
+ 579 []             StockText = stocks.Count == 0
+ 580 []                 ? "нет"
+ 581 []                 : string.Join(", ", stocks.Select(s => SizeHelper.Format(s.Sizes.Sizes1) + " (" + s.Stock + " шт.)"));
+ 582 []             GridText = SizeHelper.Summary(p.Sizes.Select(s => s.Sizes1));
+ 583 []  
+ 584 []  
+ 585 []             SearchText = string.Join(" ", new[] { Articul, Name, Category, Manufacture, Supplier, Unit, Description }).ToLowerInvariant();
+ 586 []             if (Stock == 0)
+ 587 []             {
+ 588 []                 CardBackground = (Brush)Application.Current.FindResource("OutOfStockBg");
+ 589 []             }
+ 590 []             else if (Sale > 17m)
+ 591 []             {
+ 592 []                 CardBackground = (Brush)Application.Current.FindResource("BigDiscountBg");
+ 593 []             }
+ 594 []             else
+ 595 []             {
+ 596 []                 CardBackground = (Brush)Application.Current.FindResource("MainBg");
+ 597 []             }
+ 598 []         }
+ 599 []  
+ 600 []         public int Id { get; private set; }
+ 601 []         public string Articul { get; private set; }
+ 602 []         public string Name { get; private set; }
+ 603 []         public string Category { get; private set; }
+ 604 []         public string Manufacture { get; private set; }
+ 605 []         public string Supplier { get; private set; }
+ 606 []         public string Unit { get; private set; }
+ 607 []         public string Description { get; private set; }
+ 608 []         public int Stock { get; private set; }
+ 609 []         public string StockText { get; private set; }
+ 610 []         public string GridText { get; private set; }
+ 611 []         public decimal Sale { get; private set; }
+ 612 []         public decimal Price { get; private set; }
+ 613 []         public decimal FinalPrice { get; private set; }
+ 614 []         public BitmapImage Photo { get; private set; }
+ 615 []         public Brush CardBackground { get; private set; }
+ 616 []         public string SearchText { get; private set; }
+ 617 []  
+ 618 []         public string Title { get { return Category + " | " + Name; } }
+ 619 []         public string PriceText { get { return Price.ToString() + " руб."; } }
+ 620 []         public string FinalPriceText { get { return FinalPrice.ToString() + " руб."; } }
+ 621 []         public string SaleText { get { return string.Format("{0:0.##}%", Sale); } }
+ 622 []  
+ 623 []         public Visibility OldPriceVisibility { get { return Sale > 0 ? Visibility.Visible : Visibility.Collapsed; } }
+ 624 []         public Visibility AdminVisibility { get { return CurrentUser.IsAdmin ? Visibility.Visible : Visibility.Collapsed; } }
+ 625 []  
+ 626 []     }
+ 627 [] }
+ 628 [] Листинг 7 – Код главного окна
+ 629 [] using Shop.Helpers;
+ 630 [] using Shop.Pages;
+ 631 [] using System;
+ 632 [] using System.Collections.Generic;
+ 633 [] using System.Linq;
+ 634 [] using System.Text;
+ 635 [] using System.Threading.Tasks;
+ 636 [] using System.Windows;
+ 637 [] using System.Windows.Controls;
+ 638 [] using System.Windows.Data;
+ 639 [] using System.Windows.Documents;
+ 640 [] using System.Windows.Input;
+ 641 [] using System.Windows.Media;
+ 642 [] using System.Windows.Media.Imaging;
+ 643 [] using System.Windows.Navigation;
+ 644 [] using System.Windows.Shapes;
+ 645 []  
+ 646 [] namespace Shop
+ 647 [] {
+ 648 []     /// <summary>
+ 649 []     /// Логика взаимодействия для MainWindow.xaml
+ 650 []     /// </summary>
+ 651 []     public partial class MainWindow : Window
+ 652 []     {
+ 653 []         public MainWindow()
+ 654 []         {
+ 655 []  
+ 656 []             InitializeComponent();
+ 657 []  
+ 658 []             MainFrame.Navigated += MainFrame_Navigated;
+ 659 []             MainFrame.Navigate(new LoginPage());
+ 660 []  
+ 661 []         }
+ 662 []         private Type CurrentPageType =>
+ 663 []     (MainFrame.Content as Page)?.GetType();
+ 664 []  
+ 665 []         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+ 666 []         {
+ 667 []             if (e.Content is Page page)
+ 668 []             {
+ 669 []                 Title = page.Title;
+ 670 []  
+ 671 []  
+ 672 []                 if (page is ProductsPage)
+ 673 []                 {
+ 674 []                     BtnBack.Visibility = Visibility.Collapsed;
+ 675 []                 }
+ 676 []                 else
+ 677 []                 {
+ 678 []                     BtnBack.Visibility = (MainFrame.CanGoBack && !CurrentUser.IsGuest) ? Visibility.Visible : Visibility.Collapsed;
+ 679 []                 }
+ 680 []             }
+ 681 []  
+ 682 []             UpdateHeader();
+ 683 []         }
+ 684 []         private void UpdateHeader()
+ 685 []         {
+ 686 []             bool loggedIn = CurrentUser.FullName != null;
+ 687 []  
+ 688 []             if (loggedIn)
+ 689 []             {
+ 690 []                 TxtUser.Text = CurrentUser.FullName +
+ 691 []                     (CurrentUser.IsGuest ? "" : " (" + CurrentUser.RoleName + ")");
+ 692 []  
+ 693 []                 BtnLogout.Content = CurrentUser.IsGuest ? "Ко входу" : "Выйти";
+ 694 []                 BtnLogout.Visibility = Visibility.Visible;
+ 695 []  
+ 696 []                 if (CurrentUser.IsGuest)
+ 697 []                 {
+ 698 []                     BtnProducts.Visibility = Visibility.Collapsed;
+ 699 []                     BtnOrders.Visibility = Visibility.Collapsed;
+ 700 []                 }
+ 701 []                 else
+ 702 []                 {
+ 703 []                     // Скрываем кнопку товаров, если уже на странице товаров
+ 704 []                     BtnProducts.Visibility =
+ 705 []                         CurrentUser.CanFilterProducts &&
+ 706 []                         CurrentPageType != typeof(ProductsPage)
+ 707 []                         ? Visibility.Visible
+ 708 []                         : Visibility.Collapsed;
+ 709 []  
+ 710 []                     // Скрываем кнопку заказов, если уже на странице заказов
+ 711 []                     BtnOrders.Visibility =
+ 712 []                         CurrentUser.CanViewOrders &&
+ 713 []                         CurrentPageType != typeof(OrdersPage)
+ 714 []                         ? Visibility.Visible
+ 715 []                         : Visibility.Collapsed;
+ 716 []                 }
+ 717 []             }
+ 718 []             else
+ 719 []             {
+ 720 []                 TxtUser.Text = "";
+ 721 []                 BtnLogout.Visibility = Visibility.Collapsed;
+ 722 []                 BtnProducts.Visibility = Visibility.Collapsed;
+ 723 []                 BtnOrders.Visibility = Visibility.Collapsed;
+ 724 []             }
+ 725 []         }
+ 726 []  
+ 727 []         private void BtnBack_Click(object sender, RoutedEventArgs e)
+ 728 []         {
+ 729 []             if (MainFrame.CanGoBack)
+ 730 []             {
+ 731 []                 MainFrame.GoBack();
+ 732 []             }
+ 733 []         }
+ 734 []  
+ 735 []         private void BtnProducts_Click(object sender, RoutedEventArgs e)
+ 736 []         {
+ 737 []             MainFrame.Navigate(new ProductsPage());
+ 738 []         }
+ 739 []  
+ 740 []         private void BtnOrders_Click(object sender, RoutedEventArgs e)
+ 741 []         {
+ 742 []             MainFrame.Navigate(new OrdersPage());
+ 743 []         }
+ 744 []  
+ 745 []         private void BtnLogout_Click(object sender, RoutedEventArgs e)
+ 746 []         {
+ 747 []             CurrentUser.Clear();
+ 748 []             MainFrame.Navigate(new LoginPage());
+ 749 []             while (MainFrame.CanGoBack)
+ 750 []             {
+ 751 []                 MainFrame.RemoveBackEntry();
+ 752 []             }
+ 753 []         }
+ 754 []     }
+ 755 [] }
+ 756 [] Окно авторизации показано на рисунке 15. Сообщение о неверном логине или пароле – на рисунке 16. Список товаров в роли гостя – на рисунке 17, в роли клиента – на рисунке 18. В правом верхнем углу при этом видно ФИО пользователя. Список с подсветкой скидки и зачёркнутой ценой показан на рисунке 19, строка товара с нулевым остатком – на рисунке 20. Интерфейс менеджера – на рисунке 21, интерфейс администратора – на рисунке 22. Возврат к окну входа после выхода – на рисунке 23.
+ 757 [] 
+ 758 [] Рисунок 15 – Окно авторизации
+ 759 [] 
+ 760 [] Рисунок 16 – Сообщение о неверном логине или пароле
+ 761 [] 
+ 762 [] Рисунок 17 – Список товаров в роли гостя
+ 763 [] 
+ 764 [] Рисунок 18 – Список товаров авторизованного клиента
+ 765 [] 
+ 766 [] Рисунок 19 – Подсветка скидки и зачёркнутая цена
+ 767 [] 
+ 768 [] Рисунок 20 – Товар с нулевым остатком
+ 769 [] 
+ 770 [] Рисунок 21 – Интерфейс менеджера
+ 771 [] 
+ 772 [] Рисунок 22 – Интерфейс администратора
+ 773 [] 
+ 774 [] Рисунок 23 – Возврат к окну входа
+ 775 [] 
+ 776 [1] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 4
+ 777 [] Цель работы: реализовать последовательный интерфейс, поиск, сортировку и фильтрацию товаров, а также форму добавления, редактирования и удаления товара для администратора.
+ 778 [] . Со страницы списка можно открыть форму товара, со списка заказов – форму заказа, а кнопка «Назад» возвращает на предыдущую страницу. Вторая форма редактирования одновременно не открывается.
+ 779 [] Предупреждение используется, когда не заполнены поля или товар нельзя удалить. Вопрос с кнопками «Да» и «Нет» задаётся перед удалением. 
+ 780 [] Поиск, сортировка и фильтр доступны менеджеру и администратору и срабатывают сразу при изменении поля. Строка поиска сравнивается с артикулом, наименованием, категорией, производителем, поставщиком, единицей измерения и описанием, то есть со всеми текстовыми сведениями карточки, в том числе сразу по нескольким из них. Сортировка выполняется по суммарному количеству на складе: без сортировки, по возрастанию или по убыванию. Фильтр поставщика сделан выпадающим списком с флажками. Первый пункт – «Все поставщики». Его выбор сбрасывает остальные флажки. Если не отмечен ни один поставщик, снова выбирается пункт «Все поставщики». Поиск и фильтр применяются вместе, а выбранная сортировка при этом сохраняется. 
+ 781 [] Добавлять, изменять и удалять товары может только администратор. Кнопка «Добавить товар» открывает форму без идентификатора: новое значение ключа назначает база. Щелчок по карточке товара открывает ту же форму в режиме редактирования. Идентификатор в этом режиме виден и недоступен для изменения, остальные поля заполняются из базы: артикул, наименование, категория, производитель, поставщик, цена, единица измерения, скидка, описание, фотография, размерная сетка и остатки по размерам.
+ 782 [] Перед сохранением проверяются обязательные поля и справочники. Цена должна быть числом не меньше нуля, скидка – числом от 0 до 100. Отрицательное количество не принимается. Должна быть выбрана размерная сетка и хотя бы один доступный размер, входящий в эту сетку. Повтор артикула другого товара отклоняется. Если выбрана новая фотография, её размер не должен превышать 300 на 200 пикселей, иначе показывается предупреждение и файл не копируется. Подходящий файл копируется в папку Images рядом с программой под новым именем, а в базе сохраняется это имя. Прежняя фотография удаляется с диска только после успешного сохранения и только если на неё больше не ссылается ни один товар. Если фотографии нет, на форме остаётся заглушка picture.png.
+ 783 [] Удаление запрашивает подтверждение. Товар, который уже есть в таблице OrderProduct, не удаляется: пользователю сообщается, что позиция присутствует в заказах. Обработка поиска, фильтра и удаления приведена в листинге 8, проверка фотографии – в листинге 9, форма товара – в листинге 10.
+ 784 [] Листинг 8 – Код страницы списка товаров
+ 785 [] using Shop.Helpers;
+ 786 [] using System;
+ 787 [] using System.Collections.Generic;
+ 788 [] using System.Linq;
+ 789 [] using System.Text;
+ 790 [] using System.Threading.Tasks;
+ 791 [] using System.Windows;
+ 792 [] using System.Windows.Controls;
+ 793 [] using System.Windows.Data;
+ 794 [] using System.Windows.Documents;
+ 795 [] using System.Windows.Input;
+ 796 [] using System.Windows.Media;
+ 797 [] using System.Windows.Media.Imaging;
+ 798 [] using System.Windows.Navigation;
+ 799 [] using System.Windows.Shapes;
+ 800 [] using System.Data.Entity;
+ 801 []  
+ 802 [] namespace Shop.Pages
+ 803 [] {
+ 804 []     /// <summary>
+ 805 []     /// Логика взаимодействия для ProductsPage.xaml
+ 806 []     /// </summary>
+ 807 []     public partial class ProductsPage : Page
+ 808 []     {
+ 809 []         private List<SupplierFilter> _supplierFilters = new List<SupplierFilter>();
+ 810 []         private List<ProductCard> _all = new List<ProductCard>();
+ 811 []         private bool _ready; 
+ 812 []  
+ 813 []         public ProductsPage()
+ 814 []         {
+ 815 []             InitializeComponent();
+ 816 []  
+ 817 []             FilterPanel.Visibility = CurrentUser.CanFilterProducts ? Visibility.Visible : Visibility.Collapsed;
+ 818 []             BtnAdd.Visibility = CurrentUser.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
+ 819 []  
+ 820 []             LoadSuppliers();
+ 821 []  
+ 822 []             _ready = true;
+ 823 []  
+ 824 []  
+ 825 []             Loaded += ProductsPage_Loaded;
+ 826 []         }
+ 827 []  
+ 828 []         private void ProductsPage_Loaded(object sender, RoutedEventArgs e)
+ 829 []         {
+ 830 []             LoadProducts();
+ 831 []             ApplyFilters();
+ 832 []         }
+ 833 []  
+ 834 []         private void LoadSuppliers()
+ 835 []         {
+ 836 []             try
+ 837 []             {
+ 838 []                 using (var db = Core.NewContext())
+ 839 []                 {
+ 840 []                     _supplierFilters.Clear();
+ 841 []                     _supplierFilters.Add(new SupplierFilter { Name = "Все поставщики", IsSelected = true });
+ 842 []  
+ 843 []                     var suppliers = db.Supplier.AsNoTracking().OrderBy(s => s.Name).Select(s => s.Name).ToList();
+ 844 []                     foreach (var s in suppliers)
+ 845 []                     {
+ 846 []                         _supplierFilters.Add(new SupplierFilter { Name = s, IsSelected = false });
+ 847 []                     }
+ 848 []  
+ 849 []                     SupplierBox.ItemsSource = _supplierFilters;
+ 850 []                 }
+ 851 []             }
+ 852 []             catch (Exception ex)
+ 853 []             {
+ 854 []                 MessageBox.Show("Не удалось выполнить операцию:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+ 855 []                 return;
+ 856 []             }
+ 857 []         }
+ 858 []         private void SupplierCheckBox_Changed(object sender, RoutedEventArgs e)
+ 859 []         {
+ 860 []             if (sender is CheckBox cb && cb.DataContext is SupplierFilter clickedFilter)
+ 861 []             {
+ 862 []                 if (clickedFilter.IsSelected)
+ 863 []                 {
+ 864 []                     if (clickedFilter.Name == "Все поставщики")
+ 865 []                     {
+ 866 []                         foreach (var f in _supplierFilters.Where(x => x.Name != "Все поставщики"))
+ 867 []                             f.IsSelected = false;
+ 868 []                     }
+ 869 []  
+ 870 []                     else
+ 871 []                     {
+ 872 []                         var allFilter = _supplierFilters.FirstOrDefault(x => x.Name == "Все поставщики");
+ 873 []                         if (allFilter != null) allFilter.IsSelected = false;
+ 874 []                     }
+ 875 []                 }
+ 876 []                 else
+ 877 []                 {
+ 878 []  
+ 879 []                     if (!_supplierFilters.Any(x => x.IsSelected))
+ 880 []                     {
+ 881 []                         var allFilter = _supplierFilters.FirstOrDefault(x => x.Name == "Все поставщики");
+ 882 []                         if (allFilter != null) allFilter.IsSelected = true;
+ 883 []                     }
+ 884 []                 }
+ 885 []  
+ 886 []  
+ 887 []                 SupplierBox.Items.Refresh();
+ 888 []                 ApplyFilters();
+ 889 []             }
+ 890 []         }
+ 891 []  
+ 892 []         private void SupplierBox_DropDownClosed(object sender, EventArgs e)
+ 893 []         {
+ 894 []             int selectedCount = _supplierFilters.Count(x => x.IsSelected && x.Name != "Все поставщики");
+ 895 []  
+ 896 []             if (selectedCount == 0)
+ 897 []                 SupplierBox.Text = "Все поставщики";
+ 898 []             else
+ 899 []                 SupplierBox.Text = $"Выбрано: {selectedCount}";
+ 900 []         }
+ 901 []  
+ 902 []         private void LoadProducts()
+ 903 []         {
+ 904 []             try
+ 905 []             {
+ 906 []                 using (var db = Core.NewContext())
+ 907 []                 {
+ 908 []                    
+ 909 []                     _all = db.Tovar.AsNoTracking().Include(p => p.Category).Include(p => p.Manufacture).Include(p => p.Supplier).Include(p => p.ProductStock).OrderBy(p => p.ID).ToList().Select(p => new ProductCard(p)).ToList();
+ 910 []                 }
+ 911 []             }
+ 912 []             catch (Exception ex)
+ 913 []             {
+ 914 []                 MessageBox.Show("Не удалось загрузить продукты:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+ 915 []                 return;
+ 916 []             }
+ 917 []         }
+ 918 []  
+ 919 []         private void ApplyFilters()
+ 920 []         {
+ 921 []             if (!_ready) return;
+ 922 []  
+ 923 []             var q = _all;
+ 924 []  
+ 925 []             if (CurrentUser.CanFilterProducts)
+ 926 []             {
+ 927 []                 string text = SearchBox.Text.Trim().ToLowerInvariant();
+ 928 []                 if (text.Length > 0)
+ 929 []                 {
+ 930 []                     q = q.Where(p => p.SearchText.Contains(text)).ToList();
+ 931 []                 }
+ 932 []  
+ 933 []  
+ 934 []                 var selectedSuppliers = _supplierFilters.Where(x => x.IsSelected && x.Name != "Все поставщики").Select(x => x.Name).ToList();
+ 935 []  
+ 936 []                 if (selectedSuppliers.Count > 0)
+ 937 []                 {
+ 938 []                     q = q.Where(p => selectedSuppliers.Contains(p.Supplier)).ToList();
+ 939 []                 }
+ 940 []  
+ 941 []                 switch (SortBox.SelectedIndex)
+ 942 []                 {
+ 943 []                     case 1:
+ 944 []                         q = q.OrderBy(p => p.Stock).ToList();
+ 945 []                         break;
+ 946 []                     case 2:
+ 947 []                         q = q.OrderByDescending(p => p.Stock).ToList();
+ 948 []                         break;
+ 949 []                    
+ 950 []                 }
+ 951 []             }
+ 952 []  
+ 953 []             ProductsControl.ItemsSource = q;
+ 954 []             EmptyText.Visibility = q.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+ 955 []             CountText.Text = CurrentUser.CanFilterProducts ? "Показано " + q.Count + " из " + _all.Count : "";
+ 956 []         }
+ 957 []  
+ 958 []         private void Filters_Changed(object sender, EventArgs e)
+ 959 []         {
+ 960 []             ApplyFilters();
+ 961 []         }
+ 962 []  
+ 963 []         private void BtnAdd_Click(object sender, RoutedEventArgs e)
+ 964 []         {
+ 965 []             OpenPage(new ProductEditPage(null));
+ 966 []         }
+ 967 []  
+ 968 []         private void OpenPage(Page page)
+ 969 []         {
+ 970 []             if (NavigationService != null)
+ 971 []             {
+ 972 []                 NavigationService.Navigate(page);
+ 973 []                 return;
+ 974 []             }
+ 975 []  
+ 976 []             if (Application.Current.MainWindow is MainWindow window)
+ 977 []                 window.MainFrame.Navigate(page);
+ 978 []         }
+ 979 []  
+ 980 []         private void Card_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+ 981 []         {
+ 982 []             if (!CurrentUser.IsAdmin) return;
+ 983 []  
+ 984 []             if (sender is FrameworkElement element && element.DataContext is ProductCard card)
+ 985 []             {
+ 986 []                 e.Handled = true;
+ 987 []                 int id = card.Id;
+ 988 []                 Dispatcher.BeginInvoke(new Action(() => OpenPage(new ProductEditPage(id))));
+ 989 []             }
+ 990 []         }
+ 991 []  
+ 992 []         private void BtnDelete_Click(object sender, RoutedEventArgs e)
+ 993 []         {
+ 994 []             if (!(sender is FrameworkElement element) || !(element.DataContext is ProductCard card))
+ 995 []                 return;
+ 996 []  
+ 997 []             var answer = MessageBox.Show("Удалить товар «" + card.Name + "»?", "Подтверждение удаления", MessageBoxButton.YesNo, MessageBoxImage.Question);
+ 998 []             if (answer != MessageBoxResult.Yes) return;
+ 999 []  
+1000 []             try
+1001 []             {
+1002 []                 using (var db = Core.NewContext())
+1003 []                 {
+1004 []  
+1005 []                     if (db.OrderProduct.Any(t => t.IDTovar == card.Id))
+1006 []                     {
+1007 []                         MessageBox.Show("Товар нельзя удалить: он присутствует в заказах.", "Удаление невозможно", MessageBoxButton.OK, MessageBoxImage.Warning);
+1008 []                         return;
+1009 []                     }
+1010 []  
+1011 []  
+1012 []                     var product = db.Tovar.Include(p => p.Sizes).Include(p => p.ProductStock).FirstOrDefault(p => p.ID == card.Id);
+1013 []                     if (product != null)
+1014 []                     {                      
+1015 []                         foreach (var stock in product.ProductStock.ToList())
+1016 []                         {
+1017 []                             db.ProductStock.Remove(stock);
+1018 []                         }
+1019 []                         product.Sizes.Clear();
+1020 []  
+1021 []                         db.Tovar.Remove(product);
+1022 []                         db.SaveChanges();
+1023 []                     }
+1024 []                 }
+1025 []             }
+1026 []             catch (Exception ex)
+1027 []             {
+1028 []                 MessageBox.Show("Не удалось выполнить операцию:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1029 []                 return;
+1030 []             }
+1031 []  
+1032 []             LoadProducts();
+1033 []             ApplyFilters();
+1034 []  
+1035 []         }
+1036 []     }
+1037 [] }
+1038 [] Листинг 9 – Код класса ImageHelper
+1039 [] using System;
+1040 [] using System.Collections.Generic;
+1041 [] using System.IO;
+1042 [] using System.Linq;
+1043 [] using System.Text;
+1044 [] using System.Threading.Tasks;
+1045 [] using System.Windows.Media.Imaging;
+1046 []  
+1047 [] namespace Shop.Helpers
+1048 [] {
+1049 []     public static class ImageHelper
+1050 []     {
+1051 []         private static BitmapImage _placeholder;
+1052 []  
+1053 []  
+1054 []         public static string ImagesDirectory => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
+1055 []  
+1056 []         /// <summary>
+1057 []         /// картинка заглушка, если нет файла
+1058 []         /// </summary>
+1059 []         public static BitmapImage Placeholder
+1060 []         {
+1061 []             get
+1062 []             {
+1063 []                 if (_placeholder == null)
+1064 []                 {
+1065 []                     _placeholder = new BitmapImage(new Uri("pack://application:,,,/Resources/picture.png"));
+1066 []                     _placeholder.Freeze();
+1067 []                 }
+1068 []                 return _placeholder;
+1069 []             }
+1070 []         }
+1071 []  
+1072 []  
+1073 []         /// <summary>
+1074 []         /// Загрузка фото товара по имени файла из папки Images
+1075 []         /// </summary>
+1076 []         /// <param name="fileName">имя файла из БД</param>
+1077 []         /// <returns>фото товара или заглушка, если файла нет или он не открылся</returns>
+1078 []         public static BitmapImage Load(string fileName)
+1079 []         {
+1080 []             if (string.IsNullOrWhiteSpace(fileName)) return Placeholder;
+1081 []  
+1082 []             string path = Path.Combine(ImagesDirectory, fileName);
+1083 []             if (!File.Exists(path)) return Placeholder;
+1084 []  
+1085 []             try
+1086 []             {
+1087 []                 var b = new BitmapImage();
+1088 []                 b.BeginInit();
+1089 []                 b.CacheOption = BitmapCacheOption.OnLoad;
+1090 []                 b.DecodePixelWidth = 300;
+1091 []                 b.UriSource = new Uri(path);
+1092 []                 b.EndInit();
+1093 []                 b.Freeze();
+1094 []                 return b;
+1095 []             }
+1096 []             catch
+1097 []             {
+1098 []                 return Placeholder;
+1099 []             }
+1100 []         }
+1101 []         /// <summary>
+1102 []         /// Загружает изображение с диска для предпросмотра
+1103 []         /// </summary>
+1104 []         /// <param name="path">путь к файлу</param>
+1105 []         /// <returns>изображение</returns>
+1106 []         public static BitmapImage LoadFile(string path)
+1107 []         {
+1108 []             var b = new BitmapImage();
+1109 []             b.BeginInit();
+1110 []             b.CacheOption = BitmapCacheOption.OnLoad;
+1111 []             b.UriSource = new Uri(path);
+1112 []             b.EndInit();
+1113 []             b.Freeze();
+1114 []             return b;
+1115 []         }
+1116 []  
+1117 []         /// <summary>
+1118 []         /// импорт фотографии с генерацией неповторяющегося имени
+1119 []         /// </summary>
+1120 []         /// <returns>возвращает новое имя файла</returns>
+1121 []         public static string Import(string sourcePath)
+1122 []         {
+1123 []             if (!Directory.Exists(ImagesDirectory))
+1124 []                 Directory.CreateDirectory(ImagesDirectory);
+1125 []             string ext = Path.GetExtension(sourcePath);
+1126 []             string newFileName = Guid.NewGuid().ToString() + ext;
+1127 []             string dest = Path.Combine(ImagesDirectory, newFileName);
+1128 []  
+1129 []             File.Copy(sourcePath, dest);
+1130 []             return newFileName;
+1131 []         }
+1132 []  
+1133 []         /// <summary>
+1134 []         /// проверка размеров файла
+1135 []         /// </summary>
+1136 []         /// <param name="path">путь</param>
+1137 []         /// <returns>фото, если соблюдает правила размера</returns>
+1138 []         public static bool FitsLimit(string path)
+1139 []         {
+1140 []             try
+1141 []             {
+1142 []                 var decoder = BitmapDecoder.Create(new Uri(path), BitmapCreateOptions.DelayCreation, BitmapCacheOption.None);
+1143 []                 var frame = decoder.Frames[0];
+1144 []                 return frame.PixelWidth <= 300 && frame.PixelHeight <= 200;
+1145 []             }
+1146 []             catch { return false; }
+1147 []         }
+1148 []  
+1149 []         /// <summary>
+1150 []         /// удаление файла
+1151 []         /// </summary>
+1152 []         /// <param name="fileName">имя файла</param>
+1153 []         public static void Delete(string fileName)
+1154 []         {
+1155 []             if (string.IsNullOrWhiteSpace(fileName)) return;
+1156 []  
+1157 []             try
+1158 []             {
+1159 []                 string path = Path.Combine(ImagesDirectory, fileName);
+1160 []                 if (File.Exists(path)) File.Delete(path);
+1161 []             }
+1162 []             catch { }
+1163 []         }
+1164 []     }
+1165 [] }
+1166 [] Листинг 10 – Код формы добавления и редактирования товара
+1167 [] using Shop.Helpers;
+1168 [] using Microsoft.Win32;
+1169 [] using System;
+1170 [] using System.Collections.Generic;
+1171 [] using System.Collections.ObjectModel;
+1172 [] using System.Data.Entity;
+1173 [] using System.Globalization;
+1174 [] using System.Linq;
+1175 [] using System.Text;
+1176 [] using System.Threading.Tasks;
+1177 [] using System.Windows;
+1178 [] using System.Windows.Controls;
+1179 [] using System.Windows.Data;
+1180 [] using System.Windows.Documents;
+1181 [] using System.Windows.Input;
+1182 [] using System.Windows.Media;
+1183 [] using System.Windows.Media.Imaging;
+1184 [] using System.Windows.Navigation;
+1185 [] using System.Windows.Shapes;
+1186 []  
+1187 [] namespace Shop.Pages
+1188 [] {
+1189 []  
+1190 []     public partial class ProductEditPage : Page
+1191 []     {
+1192 []  
+1193 []  
+1194 []         private readonly int? _productId;
+1195 []         private string _photoName = "";
+1196 []         private string _newPhotoPath;
+1197 []  
+1198 []         
+1199 []         private List<SizeOption> _gridOptions = new List<SizeOption>();
+1200 []         private List<SizeOption> _availOptions = new List<SizeOption>();
+1201 []         
+1202 []         private ObservableCollection<StockRow> _stockRows = new ObservableCollection<StockRow>();
+1203 []  
+1204 []         public ProductEditPage(int? productId)
+1205 []         {
+1206 []             InitializeComponent();
+1207 []             _productId = productId;
+1208 []  
+1209 []             Title = productId.HasValue ? "Редактирование товара" : "Добавление товара";
+1210 []             HeaderText.Text = Title;
+1211 []  
+1212 []  
+1213 []             IdPanel.Visibility = productId.HasValue ? Visibility.Visible : Visibility.Collapsed;
+1214 []             PhotoImage.Source = ImageHelper.Placeholder;
+1215 []             StockControl.ItemsSource = _stockRows;
+1216 []  
+1217 []             try
+1218 []             {
+1219 []                 using (var db = Core.NewContext())
+1220 []                 {
+1221 []                     var categories = db.Category.OrderBy(c => c.Name).ToList();
+1222 []                     var manufactures = db.Manufacture.OrderBy(m => m.Name).ToList();
+1223 []                     var suppliers = db.Supplier.OrderBy(s => s.Name).ToList();
+1224 []  
+1225 []                     CategoryBox.ItemsSource = categories;
+1226 []                     ManufactureBox.ItemsSource = manufactures;
+1227 []                     SupplierBox.ItemsSource = suppliers;
+1228 []  
+1229 []                    
+1230 []                     _gridOptions = db.Sizes.AsNoTracking().ToList().OrderBy(s => s.Sizes1).Select(s => new SizeOption { Id = s.ID, Value = s.Sizes1 }).ToList();
+1231 []                     GridBox.ItemsSource = _gridOptions;
+1232 []  
+1233 []                     if (productId.HasValue)
+1234 []                     {
+1235 []                         int id = productId.Value;
+1236 []                         var p = db.Tovar.Include(x => x.Sizes).Include(x => x.ProductStock).FirstOrDefault(x => x.ID == id);
+1237 []                         if (p == null)
+1238 []                         {
+1239 []                             MessageBox.Show("Товар не найден.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1240 []                             return;
+1241 []                         }
+1242 []  
+1243 []  
+1244 []                         IdBox.Text = p.ID.ToString();
+1245 []                         ArticulBox.Text = p.Articul;
+1246 []                         NameBox.Text = p.Name;
+1247 []                         UnitBox.Text = p.EdinizaIzmerenia;
+1248 []                         PriceBox.Text = p.Price.ToString("0.##");
+1249 []                         SaleBox.Text = p.Sale.ToString("0.##");
+1250 []                         DescriptionBox.Text = p.Description;
+1251 []                         _photoName = p.Photo ?? "";
+1252 []                         PhotoImage.Source = ImageHelper.Load(_photoName);
+1253 []  
+1254 []                         CategoryBox.SelectedItem = categories.FirstOrDefault(c => c.ID == p.IDCateogry);
+1255 []                         ManufactureBox.SelectedItem = manufactures.FirstOrDefault(m => m.ID == p.IDManufacture);
+1256 []                         SupplierBox.SelectedItem = suppliers.FirstOrDefault(s => s.ID == p.IDSupplier);
+1257 []  
+1258 []                         var gridIds = p.Sizes.Select(s => s.ID).ToList();
+1259 []                         foreach (var stock in p.ProductStock)
+1260 []                         {
+1261 []                             gridIds.Add(stock.IDSizes);
+1262 []                         }
+1263 []                         foreach (var option in _gridOptions)
+1264 []                         {
+1265 []                             option.IsSelected = gridIds.Contains(option.Id);
+1266 []                         }
+1267 []  
+1268 []                       foreach (var stock in p.ProductStock)
+1269 []                         {
+1270 []                             var option = _gridOptions.FirstOrDefault(o => o.Id == stock.IDSizes);
+1271 []                             if (option == null) continue;
+1272 []  
+1273 []                             _stockRows.Add(new StockRow
+1274 []                             {
+1275 []                                 SizeId = option.Id,
+1276 []                                 SizeValue = option.Value,
+1277 []                                 Qty = stock.Stock.ToString()
+1278 []                             });
+1279 []                         }
+1280 []                     }
+1281 []                     else
+1282 []                     {
+1283 []  
+1284 []                         SaleBox.Text = "0";
+1285 []                     }
+1286 []                 }
+1287 []             }
+1288 []             catch (Exception ex)
+1289 []             {
+1290 []                 MessageBox.Show("Не удалось загрузить данные:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1291 []             }
+1292 []  
+1293 []             RebuildAvailable();
+1294 []             ResortRows();
+1295 []             UpdateSizeTexts();
+1296 []         }
+1297 []  
+1298 []         private static bool TryParseDecimal(string text, out decimal value)
+1299 []         {
+1300 []             return decimal.TryParse((text ?? "").Trim().Replace('.', ','), out value);
+1301 []         }
+1302 []  
+1303 []       
+1304 []         private void RebuildAvailable()
+1305 []         {
+1306 []             var selectedIds = _stockRows.Select(r => r.SizeId).ToList();
+1307 []  
+1308 []  
+1309 []             _availOptions = _gridOptions
+1310 []                 .Where(o => o.IsSelected)
+1311 []                 .Select(o => new SizeOption { Id = o.Id, Value = o.Value, IsSelected = selectedIds.Contains(o.Id) })
+1312 []                 .ToList();
+1313 []  
+1314 []             AvailBox.ItemsSource = _availOptions;
+1315 []         }
+1316 []  
+1317 []        
+1318 []         private void ResortRows()
+1319 []         {
+1320 []             var sorted = _stockRows.OrderBy(r => r.SizeValue).ToList();
+1321 []  
+1322 []             _stockRows.Clear();
+1323 []             foreach (var row in sorted)
+1324 []             {
+1325 []                 _stockRows.Add(row);
+1326 []             }
+1327 []  
+1328 []             NoSizesText.Visibility = _stockRows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+1329 []         }
+1330 []  
+1331 []        
+1332 []         private void UpdateSizeTexts()
+1333 []         {
+1334 []             GridBox.Text = SizeHelper.Summary(_gridOptions.Where(o => o.IsSelected).Select(o => o.Value));
+1335 []             AvailBox.Text = SizeHelper.Summary(_availOptions.Where(o => o.IsSelected).Select(o => o.Value));
+1336 []         }
+1337 []  
+1338 []         private void GridCheckBox_Click(object sender, RoutedEventArgs e)
+1339 []         {
+1340 []             var cb = sender as CheckBox;
+1341 []             var option = cb != null ? cb.DataContext as SizeOption : null;
+1342 []             if (option == null) return;
+1343 []  
+1344 []             option.IsSelected = cb.IsChecked == true;
+1345 []  
+1346 []  
+1347 []             var gridIds = _gridOptions.Where(o => o.IsSelected).Select(o => o.Id).ToList();
+1348 []             foreach (var row in _stockRows.Where(r => !gridIds.Contains(r.SizeId)).ToList())
+1349 []             {
+1350 []                 _stockRows.Remove(row);
+1351 []             }
+1352 []  
+1353 []             RebuildAvailable();
+1354 []             ResortRows();
+1355 []             UpdateSizeTexts();
+1356 []         }
+1357 []  
+1358 []         private void AvailCheckBox_Click(object sender, RoutedEventArgs e)
+1359 []         {
+1360 []             var cb = sender as CheckBox;
+1361 []             var option = cb != null ? cb.DataContext as SizeOption : null;
+1362 []             if (option == null) return;
+1363 []  
+1364 []             option.IsSelected = cb.IsChecked == true;
+1365 []  
+1366 []             if (option.IsSelected)
+1367 []             {
+1368 []                 
+1369 []                 if (!_stockRows.Any(r => r.SizeId == option.Id))
+1370 []                 {
+1371 []                     _stockRows.Add(new StockRow { SizeId = option.Id, SizeValue = option.Value, Qty = "" });
+1372 []                 }
+1373 []             }
+1374 []             else
+1375 []             {
+1376 []                 var row = _stockRows.FirstOrDefault(r => r.SizeId == option.Id);
+1377 []                 if (row != null) _stockRows.Remove(row);
+1378 []             }
+1379 []  
+1380 []             ResortRows();
+1381 []             UpdateSizeTexts();
+1382 []         }
+1383 []  
+1384 []         private void SizeBox_DropDownClosed(object sender, EventArgs e)
+1385 []         {
+1386 []             var box = sender as ComboBox;
+1387 []             if (box != null) box.SelectedIndex = -1;
+1388 []  
+1389 []             UpdateSizeTexts();
+1390 []         }
+1391 []  
+1392 []  
+1393 []  
+1394 []         private void BtnPhoto_Click(object sender, RoutedEventArgs e)
+1395 []         {
+1396 []             var dialog = new OpenFileDialog
+1397 []             {
+1398 []                 Title = "Выбор фото товара",
+1399 []                 Filter = "Изображения (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png"
+1400 []             };
+1401 []  
+1402 []             if (dialog.ShowDialog() != true)
+1403 []                 return;
+1404 []  
+1405 []             try
+1406 []             {
+1407 []  
+1408 []                 if (!ImageHelper.FitsLimit(dialog.FileName))
+1409 []                 {
+1410 []                     MessageBox.Show("Размер изображения больше 300 × 200 пикселей. Выберите изображение поменьше.", "Слишком большое изображение", MessageBoxButton.OK, MessageBoxImage.Warning);
+1411 []                     return;
+1412 []                 }
+1413 []  
+1414 []                 PhotoImage.Source = ImageHelper.LoadFile(dialog.FileName);
+1415 []                 _newPhotoPath = dialog.FileName;
+1416 []             }
+1417 []             catch
+1418 []             {
+1419 []                 MessageBox.Show("Не удалось открыть выбранное изображение. Выберите файл в формате JPG или PNG.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1420 []             }
+1421 []         }
+1422 []  
+1423 []         private void BtnCancel_Click(object sender, RoutedEventArgs e)
+1424 []         {
+1425 []             NavigationService.GoBack();
+1426 []         }
+1427 []  
+1428 []       
+1429 []  
+1430 []         private void BtnSave_Click(object sender, RoutedEventArgs e)
+1431 []         {
+1432 []  
+1433 []             var errors = new List<string>();
+1434 []  
+1435 []             string articul = ArticulBox.Text.Trim();
+1436 []             string name = NameBox.Text.Trim();
+1437 []             string unit = UnitBox.Text.Trim();
+1438 []  
+1439 []             if (articul.Length == 0) errors.Add("Укажите артикул.");
+1440 []             if (name.Length == 0) errors.Add("Укажите наименование товара.");
+1441 []             if (unit.Length == 0) errors.Add("Укажите единицу измерения.");
+1442 []  
+1443 []             if (!(CategoryBox.SelectedItem is Category)) errors.Add("Выберите категорию.");
+1444 []             if (!(ManufactureBox.SelectedItem is Manufacture)) errors.Add("Выберите производителя.");
+1445 []             if (!(SupplierBox.SelectedItem is Supplier)) errors.Add("Выберите поставщика.");
+1446 []  
+1447 []             decimal price;
+1448 []             if (!TryParseDecimal(PriceBox.Text, out price) || price < 0 || price > 99999999m)
+1449 []                 errors.Add("Цена должна быть числом не меньше 0.");
+1450 []  
+1451 []             decimal sale;
+1452 []             if (!TryParseDecimal(SaleBox.Text, out sale) || sale < 0 || sale > 100)
+1453 []                 errors.Add("Скидка должна быть числом от 0 до 100.");
+1454 []  
+1455 []         
+1456 []             var gridIds = _gridOptions.Where(o => o.IsSelected).Select(o => o.Id).ToList();
+1457 []             if (gridIds.Count == 0)
+1458 []                 errors.Add("Выберите размерную сетку.");
+1459 []  
+1460 []             if (_stockRows.Count == 0)
+1461 []                 errors.Add("Выберите доступные размеры.");
+1462 []  
+1463 []             if (_stockRows.Any(r => !gridIds.Contains(r.SizeId)))
+1464 []                 errors.Add("Доступные размеры должны входить в размерную сетку.");
+1465 []  
+1466 []           
+1467 []             var quantities = new Dictionary<int, int>();
+1468 []             var badSizes = new List<string>();
+1469 []             foreach (var row in _stockRows)
+1470 []             {
+1471 []                 int qty;
+1472 []                 if (int.TryParse((row.Qty ?? "").Trim(), out qty) && qty >= 0)
+1473 []                     quantities[row.SizeId] = qty;
+1474 []                 else
+1475 []                     badSizes.Add(SizeHelper.Format(row.SizeValue));
+1476 []             }
+1477 []             if (badSizes.Count > 0)
+1478 []                 errors.Add("Укажите количество (целое число не меньше 0) для размеров: " + string.Join(", ", badSizes) + ".");
+1479 []  
+1480 []             if (errors.Count > 0)
+1481 []             {
+1482 []                 MessageBox.Show(string.Join("\n", errors), "Проверьте данные", MessageBoxButton.OK, MessageBoxImage.Warning);
+1483 []                 return;
+1484 []             }
+1485 []  
+1486 []             price = Math.Round(price, 2);
+1487 []             sale = Math.Round(sale, 2);
+1488 []  
+1489 []  
+1490 []             try
+1491 []             {
+1492 []                 using (var db = Core.NewContext())
+1493 []                 {
+1494 []                     int selfId = _productId ?? 0;
+1495 []  
+1496 []  
+1497 []                     if (db.Tovar.Any(p => p.Articul == articul && p.ID != selfId))
+1498 []                     {
+1499 []                         MessageBox.Show("Товар с таким артикулом уже существует.", "Проверьте данные", MessageBoxButton.OK, MessageBoxImage.Warning);
+1500 []                         return;
+1501 []                     }
+1502 []  
+1503 []  
+1504 []                     string photo = _photoName;
+1505 []                     if (_newPhotoPath != null)
+1506 []                         photo = ImageHelper.Import(_newPhotoPath);
+1507 []  
+1508 []                     Tovar product;
+1509 []                     if (_productId.HasValue)
+1510 []                     {
+1511 []                         int id = _productId.Value;
+1512 []                         product = db.Tovar.Include(p => p.Sizes).Include(p => p.ProductStock).FirstOrDefault(p => p.ID == id);
+1513 []                         if (product == null)
+1514 []                         {
+1515 []                             MessageBox.Show("Товар не найден.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1516 []                             return;
+1517 []                         }
+1518 []                     }
+1519 []                     else
+1520 []                     {
+1521 []                       
+1522 []                         product = new Tovar();
+1523 []                         db.Tovar.Add(product);
+1524 []                     }
+1525 []  
+1526 []  
+1527 []                     product.Articul = articul;
+1528 []                     product.Name = name;
+1529 []                     product.EdinizaIzmerenia = unit;
+1530 []                     product.Price = price;
+1531 []                     product.Sale = sale;
+1532 []                     product.Description = DescriptionBox.Text.Trim();
+1533 []                     product.Photo = string.IsNullOrEmpty(photo) ? null : photo;
+1534 []  
+1535 []  
+1536 []                     if (CategoryBox.SelectedItem is Category selectedCategory)
+1537 []                         product.IDCateogry = selectedCategory.ID;
+1538 []                     if (ManufactureBox.SelectedItem is Manufacture selectedManufacture)
+1539 []                         product.IDManufacture = selectedManufacture.ID;
+1540 []                     if (SupplierBox.SelectedItem is Supplier selectedSupplier)
+1541 []                         product.IDSupplier = selectedSupplier.ID;
+1542 []  
+1543 []  
+1544 []                   
+1545 []                     var gridSizes = db.Sizes.Where(s => gridIds.Contains(s.ID)).ToList();
+1546 []  
+1547 []                     foreach (var size in product.Sizes.Where(s => !gridIds.Contains(s.ID)).ToList())
+1548 []                     {
+1549 []                         product.Sizes.Remove(size);
+1550 []                     }
+1551 []  
+1552 []                     var gridHave = product.Sizes.Select(s => s.ID).ToList();
+1553 []                     foreach (var size in gridSizes.Where(s => !gridHave.Contains(s.ID)))
+1554 []                     {
+1555 []                         product.Sizes.Add(size);
+1556 []                     }
+1557 []  
+1558 []  
+1559 []  
+1560 []                     var stockHave = product.ProductStock.Select(s => s.IDSizes).ToList();
+1561 []  
+1562 []                     foreach (var stock in product.ProductStock.ToList())
+1563 []                     {
+1564 []                         int qty;
+1565 []                         if (quantities.TryGetValue(stock.IDSizes, out qty))
+1566 []                             stock.Stock = qty;                  
+1567 []                         else
+1568 []                             db.ProductStock.Remove(stock);      
+1569 []                     }
+1570 []  
+1571 []                     foreach (var item in quantities.Where(q => !stockHave.Contains(q.Key)))
+1572 []                     {
+1573 []                         db.ProductStock.Add(new ProductStock
+1574 []                         {
+1575 []                             Tovar = product,
+1576 []                             IDSizes = item.Key,
+1577 []                             Stock = item.Value
+1578 []                         });
+1579 []                     }
+1580 []  
+1581 []                     db.SaveChanges();
+1582 []  
+1583 []  
+1584 []                     if (_newPhotoPath != null && !string.IsNullOrEmpty(_photoName) && _photoName != photo)
+1585 []                     {
+1586 []                         string oldPhoto = _photoName;
+1587 []                         if (!db.Tovar.Any(p => p.Photo == oldPhoto))
+1588 []                         {
+1589 []                             ImageHelper.Delete(oldPhoto);
+1590 []                         }
+1591 []                     }
+1592 []                 }
+1593 []             }
+1594 []             catch (Exception ex)
+1595 []             {
+1596 []                 MessageBox.Show("Не удалось сохранить товар:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1597 []                 return;
+1598 []             }
+1599 []  
+1600 []             NavigationService.GoBack();
+1601 []         }
+1602 []     }
+1603 [] }
+1604 [] Поиск по части наименования показан на рисунке 24, сортировка по количеству – на рисунке 25, фильтр по поставщику – на рисунке 26. Совместная работа поиска и фильтра при сохранённой сортировке показана на рисунке 27. Пустой результат поиска – на рисунке 28. Форма добавления товара – на рисунке 29, форма редактирования с заполненными полями и недоступным идентификатором – на рисунке 30. Сообщение о неверно заполненных полях – на рисунке 31, отказ принять слишком большую фотографию – на рисунке 32. Подтверждение удаления – на рисунке 33, запрет удаления товара из заказа – на рисунке 34. Обновлённый список после сохранения – на рисунке 35.
+1605 [] 
+1606 [] Рисунок 24 – Поиск товара по текстовым полям
+1607 [] 
+1608 [] Рисунок 25 – Сортировка по количеству на складе
+1609 [] 
+1610 [] Рисунок 26 – Фильтр по поставщику
+1611 [] 
+1612 [] Рисунок 27 – Поиск, фильтр и сортировка вместе
+1613 [] 
+1614 [] Рисунок 28 – Надпись «Товары не найдены»
+1615 [] 
+1616 [] Рисунок 29 – Форма добавления товара
+1617 [] 
+1618 [] Рисунок 30 – Форма редактирования товара
+1619 [] 
+1620 [] Рисунок 31 – Проверка заполнения полей
+1621 [] 
+1622 [] Рисунок 32 – Ограничение размера фотографии 300×200
+1623 [] 
+1624 [] Рисунок 33 – Подтверждение удаления товара
+1625 [] 
+1626 [] Рисунок 34 – Запрет удаления товара, который есть в заказе
+1627 [] 
+1628 [] Рисунок 35 – Список товаров после сохранения
+1629 [] 
+1630 [1] ОТЧЕТ О ВЫПОЛНЕНИИ ЗАДАНИЯ 5
+1631 [] Цель работы: добавить администратору и менеджеру просмотр заказов, а администратору – добавление, редактирование и удаление заказа.
+1632 [] Кнопка «Заказы» выведена в шапку окна и видна только менеджеру и администратору. Гость и клиент эту кнопку не видят и перейти к заказам не могут.
+1633 [] На карточке показываются артикулы, статус, адрес пункта выдачи, дата заказа и дата выдачи. Кнопка «Добавить заказ» и кнопка «Удалить» на карточке видны только администратору. Менеджер просматривает тот же список без этих кнопок и без перехода в форму редактирования.
+1634 [] Форма заказа открывается по кнопке «Добавить заказ» – для новой записи, по щелчку на карточке – для выбранной. На форме есть артикул, статус заказа, адрес пункта выдачи, дата заказа и дата выдачи. Статус и пункт выдачи выбираются из выпадающих списков, заполненных из таблиц Status и PVZ. При редактировании в поля подставляются сохранённые значения, а артикулы состава собираются в одну строку. 
+1635 [] Сохранение проверяет, что артикул указан, обе даты выбраны, дата выдачи не раньше даты заказа, а статус и пункт выдачи заданы. Каждый артикул ищется в таблице товаров. Если какого-то артикула нет, сохранение прерывается и в сообщении перечисляются отсутствующие значения. После сохранения выполняется возврат к списку, и список читается из базы заново.
+1636 [] Удаление доступно администратору и сначала запрашивает подтверждение. Код списка заказов приведён в листинге 11, код карточки – в листинге 12, код формы заказа – в листинге 13.
+1637 [] Листинг 11 – Код страницы списка заказов
+1638 [] using Shop.Helpers;
+1639 [] using System;
+1640 [] using System.Collections.Generic;
+1641 [] using System.Linq;
+1642 [] using System.Text;
+1643 [] using System.Threading.Tasks;
+1644 [] using System.Windows;
+1645 [] using System.Windows.Controls;
+1646 [] using System.Windows.Data;
+1647 [] using System.Windows.Documents;
+1648 [] using System.Windows.Input;
+1649 [] using System.Windows.Media;
+1650 [] using System.Windows.Media.Imaging;
+1651 [] using System.Windows.Navigation;
+1652 [] using System.Windows.Shapes;
+1653 [] using System.Data.Entity;
+1654 []  
+1655 [] namespace Shop.Pages
+1656 [] {
+1657 []  
+1658 []     public partial class OrdersPage : Page
+1659 []     {
+1660 []         public OrdersPage()
+1661 []         {
+1662 []             InitializeComponent();
+1663 []             BtnAdd.Visibility = CurrentUser.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
+1664 []             Loaded += (s, e) => LoadData();
+1665 []             LoadData();
+1666 []         }
+1667 []  
+1668 []         private void LoadData()
+1669 []         {
+1670 []             try
+1671 []             {
+1672 []                 using (var db = Core.NewContext())
+1673 []                 {
+1674 []  
+1675 []                     var orders = db.Order.AsNoTracking().Include(o => o.Status).Include(o => o.PVZ).Include(o => o.User).OrderBy(o => o.ID).ToList();
+1676 []                     var lines = db.OrderProduct.AsNoTracking().Include(t => t.Tovar).ToList().ToLookup(t => t.IDOrder);
+1677 []                     var cards = orders.Select(o => new OrderCard(o, lines[o.ID])).ToList();
+1678 []  
+1679 []                     OrdersControl.ItemsSource = cards;
+1680 []                     EmptyText.Visibility = cards.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+1681 []                     CountText.Text = "Заказов: " + cards.Count;
+1682 []                 }
+1683 []             }
+1684 []             catch (Exception ex)
+1685 []             {
+1686 []                 MessageBox.Show("Не удалось выполнить операцию:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1687 []                 return;
+1688 []             }
+1689 []         }
+1690 []  
+1691 []         private void BtnAdd_Click(object sender, RoutedEventArgs e)
+1692 []         {
+1693 []             NavigationService.Navigate(new OrderEditPage(null));
+1694 []         }
+1695 []  
+1696 []         private void Card_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+1697 []         {
+1698 []             if (!CurrentUser.IsAdmin) return;
+1699 []  
+1700 []             if (sender is FrameworkElement element && element.DataContext is OrderCard card)
+1701 []             {
+1702 []                 e.Handled = true;
+1703 []                 int id = card.Id;
+1704 []                 Dispatcher.BeginInvoke(new Action(() =>
+1705 []                 {
+1706 []                     var page = new OrderEditPage(id);
+1707 []                     if (NavigationService != null)
+1708 []                         NavigationService.Navigate(page);
+1709 []                     else if (Application.Current.MainWindow is MainWindow window)
+1710 []                         window.MainFrame.Navigate(page);
+1711 []                 }));
+1712 []             }
+1713 []         }
+1714 []  
+1715 []  
+1716 []  
+1717 []  
+1718 []         private void BtnDelete_Click(object sender, RoutedEventArgs e)
+1719 []         {
+1720 []             if (!(sender is FrameworkElement element) || !(element.DataContext is OrderCard card))
+1721 []                 return;
+1722 []  
+1723 []             if (MessageBox.Show("Удалить " + card.Title.ToLowerInvariant() + "?", "Подтверждение удаления", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+1724 []  
+1725 []             try
+1726 []             {
+1727 []                 using (var db = Core.NewContext())
+1728 []                 {
+1729 []                     var order = db.Order.Find(card.Id);
+1730 []                     if (order != null)
+1731 []                     {
+1732 []                       
+1733 []                         var orderLines = db.OrderProduct.Where(t => t.IDOrder == card.Id).ToList();
+1734 []  
+1735 []                         foreach (var line in orderLines)
+1736 []                         {
+1737 []                             db.OrderProduct.Remove(line);
+1738 []                         }
+1739 []  
+1740 []                         db.Order.Remove(order);
+1741 []                         db.SaveChanges();
+1742 []                     }
+1743 []                 }
+1744 []             }
+1745 []             catch (Exception ex)
+1746 []             {
+1747 []                 MessageBox.Show("Не удалось выполнить операцию:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1748 []  
+1749 []             }
+1750 []  
+1751 []  
+1752 []             LoadData();
+1753 []         }
+1754 []     }
+1755 [] }
+1756 [] Листинг 12 – Код класса OrderCard
+1757 [] using System;
+1758 [] using System.Collections.Generic;
+1759 [] using System.Linq;
+1760 [] using System.Text;
+1761 [] using System.Threading.Tasks;
+1762 [] using System.Windows;
+1763 []  
+1764 [] namespace Shop.Helpers
+1765 [] {
+1766 []     /// <summary>
+1767 []     /// Карточка заказа для списка
+1768 []     /// </summary>
+1769 []     public class OrderCard
+1770 []     {
+1771 []  
+1772 []         public OrderCard(Order o, IEnumerable<OrderProduct> lines)
+1773 []         {
+1774 []             Id = o.ID;
+1775 []             Title = "Заказ № " + o.ID;
+1776 []             Status = o.Status != null ? o.Status.Name.Trim() : "";
+1777 []             Address = o.PVZ != null ? o.PVZ.Name.Trim() : "";
+1778 []             Client = o.User != null ? CurrentUser.FullNameOf(o.User) : "";
+1779 []             Code = o.Kod.HasValue ? o.Kod.Value.ToString() : "";
+1780 []             DateOrder = o.DateOrder.ToString("dd.MM.yyyy");
+1781 []             DateDelivery = o.DateDelivered.ToString("dd.MM.yyyy");
+1782 []             Items = string.Join("\n", lines.OrderBy(t => t.IDTovar).Select(t =>
+1783 []             {
+1784 []                 string name = t.Tovar != null ? t.Tovar.Articul + " – " + t.Tovar.Name : "товар " + t.IDTovar;
+1785 []                 return t.count.HasValue ? " " + name + " × " + t.count.Value : " " + name;
+1786 []             }));
+1787 []             Articul = string.Join(", ", lines.OrderBy(t => t.IDTovar).Select(t => (t.Tovar != null ? t.Tovar.Articul : "№ " + t.IDTovar)));
+1788 []  
+1789 []         }
+1790 []         public string Articul { get; private set; }
+1791 []         public int Id { get; private set; }
+1792 []         public string Title { get; private set; }
+1793 []         public string Status { get; private set; }
+1794 []         public string Address { get; private set; }
+1795 []         public string Client { get; private set; }
+1796 []         public string Code { get; private set; }
+1797 []         public string DateOrder { get; private set; }
+1798 []         public string DateDelivery { get; private set; }
+1799 []         public string Items { get; private set; }
+1800 []  
+1801 []         public Visibility AdminVisibility { get { return CurrentUser.IsAdmin ? Visibility.Visible : Visibility.Collapsed; } }
+1802 []     }
+1803 []  
+1804 []  
+1805 []     public class OrderLine
+1806 []     {
+1807 []         public string Articul { get; set; }
+1808 []     }
+1809 []  
+1810 []  
+1811 []    
+1812 [] }
+1813 [] Листинг 13 – Код формы добавления и редактирования заказа
+1814 [] using Shop.Helpers;
+1815 [] using System;
+1816 [] using System.Collections.Generic;
+1817 [] using System.Data.Entity;
+1818 [] using System.Linq;
+1819 [] using System.Windows;
+1820 [] using System.Windows.Controls;
+1821 []  
+1822 [] namespace Shop.Pages
+1823 [] {
+1824 []     public partial class OrderEditPage : Page
+1825 []     {
+1826 []         private readonly int? _orderId;
+1827 []  
+1828 []         public OrderEditPage(int? orderId)
+1829 []         {
+1830 []             InitializeComponent();
+1831 []  
+1832 []             _orderId = orderId;
+1833 []  
+1834 []             Title = orderId.HasValue ? "Редактирование заказа" : "Добавление заказа";
+1835 []  
+1836 []             HeaderText.Text = Title;
+1837 []  
+1838 []             try
+1839 []             {
+1840 []                 using (var db = Core.NewContext())
+1841 []                 {
+1842 []                     var pvzs = db.PVZ.OrderBy(p => p.ID).ToList();
+1843 []                     var statuses = db.Status.OrderBy(s => s.ID).ToList();
+1844 []  
+1845 []                     PvzBox.ItemsSource = pvzs;
+1846 []                     StatusBox.ItemsSource = statuses;
+1847 []  
+1848 []                     if (orderId.HasValue)
+1849 []                     {
+1850 []                         var order = db.Order.Find(orderId.Value);
+1851 []  
+1852 []                         if (order == null)
+1853 []                         {
+1854 []                             MessageBox.Show("Заказ не найден.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1855 []                             return;
+1856 []                         }
+1857 []  
+1858 []                         OrderDatePicker.SelectedDate = order.DateOrder;
+1859 []                         DeliveryDatePicker.SelectedDate = order.DateDelivered;
+1860 []  
+1861 []                         PvzBox.SelectedItem = pvzs.FirstOrDefault(p => p.ID == order.IDPVZ);
+1862 []  
+1863 []                         StatusBox.SelectedItem = statuses.FirstOrDefault(s => s.ID == order.IDSTatus);
+1864 []  
+1865 []                         var articuls = db.OrderProduct.Where(t => t.IDOrder == orderId.Value).Include(t => t.Tovar).Select(t => t.Tovar.Articul).ToList();
+1866 []  
+1867 []                         ArticulBox.Text = string.Join(", ", articuls);
+1868 []                     }
+1869 []                     else
+1870 []                     {
+1871 []                         OrderDatePicker.SelectedDate = DateTime.Today;
+1872 []  
+1873 []                         if (statuses.Count > 0) StatusBox.SelectedIndex = 0;
+1874 []                     }
+1875 []                 }
+1876 []             }
+1877 []             catch (Exception ex)
+1878 []             {
+1879 []                 MessageBox.Show("Не удалось выполнить операцию:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1880 []             }
+1881 []         }
+1882 []  
+1883 []         private void BtnCancel_Click(object sender, RoutedEventArgs e)
+1884 []         {
+1885 []             NavigationService.GoBack();
+1886 []         }
+1887 []  
+1888 []         private void BtnSave_Click(object sender, RoutedEventArgs e)
+1889 []         {
+1890 []             if (string.IsNullOrWhiteSpace(ArticulBox.Text))
+1891 []             {
+1892 []                 MessageBox.Show("Укажите артикул товара.");
+1893 []                 return;
+1894 []             }
+1895 []  
+1896 []             if (!OrderDatePicker.SelectedDate.HasValue || !DeliveryDatePicker.SelectedDate.HasValue)
+1897 []             {
+1898 []                 MessageBox.Show("Укажите даты заказа и выдачи.");
+1899 []                 return;
+1900 []             }
+1901 []  
+1902 []             if (DeliveryDatePicker.SelectedDate.Value <
+1903 []                 OrderDatePicker.SelectedDate.Value)
+1904 []             {
+1905 []                 MessageBox.Show("Дата выдачи не может быть раньше даты заказа.");
+1906 []                 return;
+1907 []             }
+1908 []  
+1909 []             if (PvzBox.SelectedItem == null || StatusBox.SelectedItem == null)
+1910 []             {
+1911 []                 MessageBox.Show("Выберите статус заказа и пункт выдачи.");
+1912 []                 return;
+1913 []             }
+1914 []  
+1915 []             try
+1916 []             {
+1917 []                 using (var db = Core.NewContext())
+1918 []                 {
+1919 []                     var articuls = ArticulBox.Text.Split(new[] { ',', ';', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+1920 []                         .Select(a => a.Trim()).Where(a => !string.IsNullOrWhiteSpace(a)).Distinct().ToList();
+1921 []  
+1922 []                     var products = db.Tovar.Where(p => articuls.Contains(p.Articul)).ToList();
+1923 []  
+1924 []                     if (products.Count != articuls.Count)
+1925 []                     {
+1926 []                         var found = products.Select(p => p.Articul).ToList();
+1927 []                         var missing = articuls.Except(found).ToList();
+1928 []  
+1929 []                         MessageBox.Show("Не найдены артикулы: " + string.Join(", ", missing));
+1930 []  
+1931 []                         return;
+1932 []                     }
+1933 []  
+1934 []                     Order order;
+1935 []  
+1936 []                     if (_orderId.HasValue)
+1937 []                     {
+1938 []                         order = db.Order.Find(_orderId.Value);
+1939 []  
+1940 []                         if (order == null)
+1941 []                         {
+1942 []                             MessageBox.Show("Заказ не найден.");
+1943 []                             return;
+1944 []                         }
+1945 []                     }
+1946 []                     else
+1947 []                     {
+1948 []                       
+1949 []                         order = new Order
+1950 []                         {
+1951 []                             ID = Core.NextOrderId(db)
+1952 []                          
+1953 []                            
+1954 []                         };
+1955 []  
+1956 []                         db.Order.Add(order);
+1957 []                     }
+1958 []  
+1959 []                     order.DateOrder = OrderDatePicker.SelectedDate.Value;
+1960 []  
+1961 []                     order.DateDelivered = DeliveryDatePicker.SelectedDate.Value;
+1962 []  
+1963 []                     order.IDPVZ = ((PVZ)PvzBox.SelectedItem).ID;
+1964 []  
+1965 []                     order.IDSTatus = ((Status)StatusBox.SelectedItem).ID;
+1966 []  
+1967 []  
+1968 []                    
+1969 []                     var oldLines = db.OrderProduct.Where(t => t.IDOrder == order.ID).ToList();
+1970 []                     var productIds = products.Select(p => p.ID).ToList();
+1971 []  
+1972 []                     foreach (var line in oldLines.Where(l => !productIds.Contains(l.IDTovar)))
+1973 []                     {
+1974 []                         db.OrderProduct.Remove(line);
+1975 []                     }
+1976 []  
+1977 []                     var oldProductIds = oldLines.Select(l => l.IDTovar).ToList();
+1978 []                     foreach (var product in products.Where(p => !oldProductIds.Contains(p.ID)))
+1979 []                     {
+1980 []                         db.OrderProduct.Add(new OrderProduct
+1981 []                         {
+1982 []                             Order = order,
+1983 []                             IDTovar = product.ID,
+1984 []                             count = 1
+1985 []                         });
+1986 []                     }
+1987 []  
+1988 []                     db.SaveChanges();
+1989 []                 }
+1990 []  
+1991 []                 NavigationService.GoBack();
+1992 []             }
+1993 []             catch (Exception ex)
+1994 []             {
+1995 []                 MessageBox.Show("Не удалось сохранить заказ:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+1996 []             }
+1997 []         }
+1998 []     }
+1999 [] }
+2000 [] Работа с заказами проверена в двух ролях. Кнопка «Заказы» в интерфейсе менеджера показана на рисунке 36, список заказов менеджера без кнопок изменения – на рисунке 37. Список администратора с кнопкой добавления и удаления – на рисунке 38. Форма нового заказа – на рисунке 39, форма редактирования с загруженными полями – на рисунке 40. Сообщение о ненайденном артикуле – на рисунке 41, сообщение о дате выдачи раньше даты заказа – на рисунке 42. Подтверждение удаления – на рисунке 43.
+2001 [] 
+2002 [] Рисунок 36 – Кнопка «Заказы» в интерфейсе менеджера
+2003 [] 
+2004 [] Рисунок 37 – Список заказов менеджера
+2005 [] 
+2006 [] Рисунок 38 – Список заказов администратора
+2007 [] 
+2008 [] Рисунок 39 – Форма добавления заказа
+2009 [] 
+2010 [] Рисунок 40 – Форма редактирования заказа
+2011 [] 
+2012 [] Рисунок 41 – Сообщение о ненайденном артикуле
+2013 [] 
+2014 [] Рисунок 42 – Проверка даты выдачи
+2015 [] 
+2016 [] Рисунок 43 – Подтверждение удаления заказа
+2017 [] 
